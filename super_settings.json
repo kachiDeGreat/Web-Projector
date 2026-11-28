@@ -1,9 +1,9 @@
 {
   "version": "1.0",
-  "updatedAt": "2026-11-14T11:27:03.026Z",
+  "updatedAt": "2026-11-28T20:57:31.517Z",
   "bibleSettings": {
     "layout": "FS",
-    "verticalAlign": "top",
+    "verticalAlign": "bottom",
     "horizontalAlign": "center",
     "linesMode": 2,
     "bibleFontSize": 3,
@@ -27,7 +27,7 @@
   },
   "defaultSongSettings": {
     "layout": "FS",
-    "verticalAlign": "top",
+    "verticalAlign": "bottom",
     "horizontalAlign": "center",
     "linesMode": 2,
     "songFontSize": 3.4,
@@ -66,7 +66,7 @@
     "textOutlineWidth": 0.25,
     "textOutlineColor": "#000000",
     "layout": "FS",
-    "verticalAlign": "top",
+    "verticalAlign": "bottom",
     "horizontalAlign": "center",
     "linesMode": 2,
     "bibleFontSize": 3,
@@ -90,14 +90,26 @@
     "songFontSize": 3.4,
     "songFontWeight": "800",
     "songTextTransform": "uppercase",
-    "enableKineticTypography": false,
+    "enableKineticTypography": true,
     "kineticTempo": "fast",
     "animationTemplate": "guessing-kinetic",
-    "lineColors": [
-      "#FFFFFF",
-      "#FFFFFF"
-    ],
     "slideLineColors": {
+      "0": [
+        "#FFFFFF",
+        "#FFD700"
+      ],
+      "1": [
+        "#FFFFFF",
+        "#FFD700"
+      ],
+      "2": [
+        "#FFFFFF",
+        "#FFD700"
+      ],
+      "3": [
+        "#FFFFFF",
+        "#FFD700"
+      ],
       "4": [
         "#FFFFFF",
         "#FFD700"
@@ -151,8 +163,7 @@
         "#FFD700"
       ],
       "17": [
-        "#FFFFFF",
-        "#FFD700"
+        "#FFFFFF"
       ],
       "18": [
         "#FFFFFF",
@@ -162,9 +173,20 @@
         "#FFFFFF",
         "#FFD700"
       ],
-      "23": [
+      "20": [
         "#FFFFFF",
         "#FFD700"
+      ],
+      "21": [
+        "#FFFFFF",
+        "#FFD700"
+      ],
+      "22": [
+        "#FFFFFF",
+        "#FFD700"
+      ],
+      "23": [
+        "#FFFFFF"
       ],
       "24": [
         "#FFFFFF",
@@ -289,11 +311,45 @@
       "54": [
         "#FFFFFF",
         "#FFD700"
+      ],
+      "55": [
+        "#FFFFFF",
+        "#FFD700"
+      ],
+      "56": [
+        "#FFFFFF",
+        "#FFD700"
+      ],
+      "57": [
+        "#FFFFFF",
+        "#FFD700"
+      ],
+      "58": [
+        "#FFFFFF",
+        "#FFD700"
+      ],
+      "59": [
+        "#FFFFFF",
+        "#FFD700"
+      ],
+      "60": [
+        "#FFFFFF",
+        "#FFD700"
+      ],
+      "61": [
+        "#FFFFFF",
+        "#FFD700"
+      ],
+      "62": [
+        "#FFFFFF"
       ]
     },
-    "lineColorsPattern": [],
+    "lineColorsPattern": [
+      "#FFFFFF",
+      "#FFD700"
+    ],
     "type": "song",
-    "title": "AMAGHIMO",
-    "text": "I vow to give you the praise\nMy delight is to lift up my hands and say"
+    "title": "OFFERING",
+    "text": "Holloweth be your name Holloweth be your name _1"
   }
 }
