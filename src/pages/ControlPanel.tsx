@@ -1625,6 +1625,30 @@ export default function ControlPanel() {
     );
   };
 
+  const handleToggleIntroMode = () => {
+    const next = !defaultSongSettings.introLowerThirdMode;
+    const ensureTheme =
+      next && (!defaultSongSettings.songLowerThirdTheme || defaultSongSettings.songLowerThirdTheme === "none")
+        ? "grace-gold"
+        : defaultSongSettings.songLowerThirdTheme;
+    const updates: Partial<SongSettings> = {
+      introLowerThirdMode: next,
+      ...(next ? { layout: "LT", verticalAlign: "bottom", songLowerThirdTheme: ensureTheme } : {}),
+    };
+    updateActiveSongSettings(updates);
+    if (liveState.type === "song" && activeSongChunkIndex !== null && songChunks[activeSongChunkIndex]) {
+      const chunkText = songChunks[activeSongChunkIndex];
+      const lineCount = chunkText.split("\n").length;
+      const lineColors = getEffectiveSlideLineColors(activeSongChunkIndex, lineCount, activeSongSettings);
+      projectSong(activeSongTitle || "Lyrics", chunkText, {
+        ...activeSongSettings,
+        ...updates,
+        lineColors,
+      });
+    }
+    toast.success(next ? "Intro Lower-Third Mode ON" : "Intro Lower-Third Mode OFF");
+  };
+
   const handleProjectSongChunk = (chunkText: string, index: number) => {
     setActiveSongChunkIndex(index);
     setActiveProjectedRef(null);
@@ -8994,6 +9018,34 @@ export default function ControlPanel() {
                           </div>
                         )}
 
+                        {/* Home Screen 1-Click Intro Lower-Third Toggle */}
+                        <button
+                          type="button"
+                          className="btn btn-secondary"
+                          style={{
+                            padding: "5px 12px",
+                            fontSize: "0.78rem",
+                            borderRadius: "6px",
+                            display: "inline-flex",
+                            alignItems: "center",
+                            gap: "5px",
+                            borderColor: defaultSongSettings.introLowerThirdMode
+                              ? "#fbbf24"
+                              : "rgba(255,255,255,0.12)",
+                            background: defaultSongSettings.introLowerThirdMode
+                              ? "rgba(245, 158, 11, 0.22)"
+                              : undefined,
+                            color: defaultSongSettings.introLowerThirdMode
+                              ? "#fde68a"
+                              : undefined,
+                            fontWeight: defaultSongSettings.introLowerThirdMode ? 700 : 500,
+                          }}
+                          onClick={handleToggleIntroMode}
+                          title="Toggle 2-Line Introduction Lower-Third Mode (Line 1 = Name, Line 2 = Role/Info)"
+                        >
+                          Intro LT: {defaultSongSettings.introLowerThirdMode ? "ON" : "OFF"}
+                        </button>
+
                         {/* Line Colors Dropdown */}
                         <div style={{ position: "relative" }}>
                           <button
@@ -9732,7 +9784,7 @@ export default function ControlPanel() {
                       LT Theme
                     </button>
                   )}
-                  {activeLayout === "LT" && !isBibleContext && (
+                  {!isBibleContext && (
                     <button
                       className="action-btn"
                       style={{
@@ -9749,18 +9801,10 @@ export default function ControlPanel() {
                           ? "#fde68a"
                           : undefined,
                       }}
-                      onClick={() => {
-                        const next = !defaultSongSettings.introLowerThirdMode;
-                        updateActiveSongSettings({
-                          introLowerThirdMode: next,
-                          ...(next && (!defaultSongSettings.songLowerThirdTheme || defaultSongSettings.songLowerThirdTheme === "none")
-                            ? { songLowerThirdTheme: "grace-gold" }
-                            : {}),
-                        });
-                      }}
+                      onClick={handleToggleIntroMode}
                       title="Toggle 2-Line Introduction Lower-Third Mode (Line 1 = Large Name, Line 2 = Role/Topic)"
                     >
-                      Intro: {defaultSongSettings.introLowerThirdMode ? "ON" : "OFF"}
+                      Intro LT: {defaultSongSettings.introLowerThirdMode ? "ON" : "OFF"}
                     </button>
                   )}
                 </div>
