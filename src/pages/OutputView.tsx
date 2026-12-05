@@ -60,6 +60,26 @@ const OutputView = ({ isPreview = false }: { isPreview?: boolean }) => {
     if (liveState?.type === "song" && liveState?.enableKineticTypography) return;
 
     const isSong = liveState.type === "song";
+    if (isSong && liveState.introLowerThirdMode) {
+      textEl.style.fontSize = "";
+      textEl.style.transform = "";
+      const boxHeight = boxEl.clientHeight;
+      const maxH = boxHeight * 0.88;
+      const overflowsH = maxH > 0 && textEl.scrollHeight > maxH + 1;
+      const overflowsW = textEl.clientWidth > 0 && textEl.scrollWidth > textEl.clientWidth + 1;
+      if (overflowsH || overflowsW) {
+        const scaleH = overflowsH ? maxH / textEl.scrollHeight : 1;
+        const scaleW = overflowsW ? textEl.clientWidth / textEl.scrollWidth : 1;
+        const scale = Math.max(0.45, Math.min(scaleH, scaleW));
+        const align = liveState.horizontalAlign || "center";
+        textEl.style.transformOrigin =
+          align === "left" ? "left center" : align === "right" ? "right center" : "center center";
+        textEl.style.transform = `scale(${scale.toFixed(3)})`;
+      }
+      return;
+    }
+
+    textEl.style.transform = "";
     const baseCqi = isSong
       ? (liveState.songFontSize ?? 5.5) * 0.6
       : Math.max((liveState.bibleFontSize ?? 3) * 0.65, 2.25);
@@ -98,6 +118,12 @@ const OutputView = ({ isPreview = false }: { isPreview?: boolean }) => {
     liveState?.bibleBannerPalette,
     liveState?.songFontFamily,
     liveState?.fontFamily,
+    liveState?.introLowerThirdMode,
+    liveState?.introTopFontSize,
+    liveState?.introBottomFontSize,
+    liveState?.introTopFontFamily,
+    liveState?.introBottomFontFamily,
+    liveState?.horizontalAlign,
   ]);
   const isLtActiveNow =
     !isPreview &&
@@ -503,6 +529,20 @@ const OutputView = ({ isPreview = false }: { isPreview?: boolean }) => {
           !isBgTransparent &&
           state.bibleLowerThirdStyle !== "theme-5"));
 
+    const isIntroLt =
+      state.type === "song" &&
+      state.layout === "LT" &&
+      !isKinetic &&
+      !!state.introLowerThirdMode;
+    const introLines = isIntroLt
+      ? String(state.text || "")
+          .split("\n")
+          .map((l) => l.trim())
+          .filter(Boolean)
+      : [];
+    const introTopText = introLines[0] || "";
+    const introBottomText = introLines.slice(1).join("  •  ");
+
     const lyricTextNode = (
       <div
         ref={ltTextRef}
@@ -520,32 +560,74 @@ const OutputView = ({ isPreview = false }: { isPreview?: boolean }) => {
             ? "left"
             : (state.horizontalAlign as any),
           color: state.textColor,
-          fontSize: computedVerseFontSize,
+          fontSize: isIntroLt ? undefined : computedVerseFontSize,
           fontFamily: effectiveFontFamily,
           whiteSpace:
             state.type === "song" && state.layout === "LT" ? "pre" : "pre-wrap",
           lineHeight: state.layout === "LT" ? 1.18 : 1.24,
           letterSpacing: hasSongBanner ? "0.02cqi" : undefined,
           textTransform:
-            state.type === "song"
-              ? state.songTextTransform !== "none"
-                ? (state.songTextTransform as any)
-                : hasSongBanner
-                  ? "uppercase"
-                  : undefined
-              : state.bibleTextTransform !== "none"
-                ? (state.bibleTextTransform as any)
-                : undefined,
+            isIntroLt
+              ? undefined
+              : state.type === "song"
+                ? state.songTextTransform !== "none"
+                  ? (state.songTextTransform as any)
+                  : hasSongBanner
+                    ? "uppercase"
+                    : undefined
+                : state.bibleTextTransform !== "none"
+                  ? (state.bibleTextTransform as any)
+                  : undefined,
           fontWeight:
-            state.type === "song"
-              ? hasSongBanner
-                ? "900"
-                : state.songFontWeight
-              : state.bibleFontWeight,
+            isIntroLt
+              ? undefined
+              : state.type === "song"
+                ? hasSongBanner
+                  ? "900"
+                  : state.songFontWeight
+                : state.bibleFontWeight,
           ...outlineStyle,
         }}
       >
-        {state.type === "song" && state.enableKineticTypography ? (
+        {isIntroLt ? (
+          <div style={{ display: "flex", flexDirection: "column", gap: "0.2cqi" }}>
+            <div
+              style={{
+                color: state.introTopColor || "#FFFFFF",
+                fontSize: `${state.introTopFontSize ?? 3.2}cqi`,
+                fontWeight: state.introTopFontWeight || "900",
+                fontFamily: state.introTopFontFamily || effectiveFontFamily,
+                textTransform:
+                  state.introTopTransform && state.introTopTransform !== "none"
+                    ? (state.introTopTransform as any)
+                    : undefined,
+                lineHeight: 1.08,
+                whiteSpace: "nowrap",
+              }}
+            >
+              {introTopText}
+            </div>
+            {introBottomText && (
+              <div
+                style={{
+                  color: state.introBottomColor || "#fbbf24",
+                  fontSize: `${state.introBottomFontSize ?? 1.75}cqi`,
+                  fontWeight: state.introBottomFontWeight || "700",
+                  fontFamily: state.introBottomFontFamily || effectiveFontFamily,
+                  textTransform:
+                    state.introBottomTransform && state.introBottomTransform !== "none"
+                      ? (state.introBottomTransform as any)
+                      : undefined,
+                  lineHeight: 1.18,
+                  letterSpacing: "0.05em",
+                  whiteSpace: "nowrap",
+                }}
+              >
+                {introBottomText}
+              </div>
+            )}
+          </div>
+        ) : state.type === "song" && state.enableKineticTypography ? (
           <AnimatedLyric
             text={state.text}
             isEnabled={true}

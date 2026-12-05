@@ -627,6 +627,17 @@ export default function ControlPanel() {
       "songBannerBottomOffset",
       "songFontFamily",
       "songLtEntryAnimation",
+      "introLowerThirdMode",
+      "introTopColor",
+      "introTopFontSize",
+      "introTopFontWeight",
+      "introTopFontFamily",
+      "introTopTransform",
+      "introBottomColor",
+      "introBottomFontSize",
+      "introBottomFontWeight",
+      "introBottomFontFamily",
+      "introBottomTransform",
     ];
 
     const animUpdates: Partial<SongSettings> = {};
@@ -3727,6 +3738,198 @@ export default function ControlPanel() {
                           >
                             Use Grace Consulate Logo
                           </button>
+                        </div>
+                      </div>
+
+                      {/* Introduction Lower-Third Mode (2-Line Name + Role/Topic) */}
+                      <div style={{ gridColumn: "1 / -1", borderTop: "1px solid rgba(255,255,255,0.08)", paddingTop: "14px", display: "flex", flexDirection: "column", gap: "12px" }}>
+                        <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
+                          <div>
+                            <div style={{ display: "flex", alignItems: "center", gap: "8px" }}>
+                              <span className="control-label" style={{ fontWeight: 700, margin: 0, color: "#fbbf24" }}>
+                                Introduction Lower-Third Mode (2 Lines)
+                              </span>
+                            </div>
+                            <p style={{ margin: "3px 0 0 0", fontSize: "0.74rem", color: "var(--text-muted)" }}>
+                              When ON, song slides in Lower Third automatically style Line 1 as the Name (large) and Line 2 as the Role/Topic.
+                            </p>
+                          </div>
+                          <label className="toggle-switch" style={{ flexShrink: 0, marginLeft: "12px" }}>
+                            <input
+                              type="checkbox"
+                              checked={!!defaultSongSettings.introLowerThirdMode}
+                              onChange={(e) => {
+                                const enabled = e.target.checked;
+                                updateActiveSongSettings({
+                                  introLowerThirdMode: enabled,
+                                  ...(enabled && (!defaultSongSettings.songLowerThirdTheme || defaultSongSettings.songLowerThirdTheme === "none")
+                                    ? { songLowerThirdTheme: "grace-gold", layout: "LT", verticalAlign: "bottom" }
+                                    : {}),
+                                });
+                              }}
+                            />
+                            <span className="toggle-slider"></span>
+                          </label>
+                        </div>
+
+                        <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "12px" }}>
+                          {/* Top Text (Name) Styling */}
+                          <div style={{ background: "rgba(255,255,255,0.03)", border: "1px solid rgba(255,255,255,0.08)", borderRadius: "8px", padding: "12px", display: "flex", flexDirection: "column", gap: "8px" }}>
+                            <span style={{ fontSize: "0.76rem", fontWeight: 700, color: "white", textTransform: "uppercase", letterSpacing: "0.05em" }}>
+                              Top Text (Line 1 — Name)
+                            </span>
+                            <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "8px" }}>
+                              <div>
+                                <span style={{ fontSize: "0.7rem", color: "var(--text-muted)" }}>Color</span>
+                                <input
+                                  type="color"
+                                  className="input"
+                                  style={{ padding: "0", height: "32px" }}
+                                  value={defaultSongSettings.introTopColor || "#FFFFFF"}
+                                  onChange={(e) => updateActiveSongSettings({ introTopColor: e.target.value })}
+                                />
+                              </div>
+                              <div>
+                                <span style={{ fontSize: "0.7rem", color: "var(--text-muted)" }}>Size (cqi)</span>
+                                <input
+                                  type="number"
+                                  className="input"
+                                  min="1.5"
+                                  max="8"
+                                  step="0.1"
+                                  value={defaultSongSettings.introTopFontSize ?? 3.2}
+                                  onChange={(e) => updateActiveSongSettings({ introTopFontSize: Number(e.target.value) })}
+                                />
+                              </div>
+                            </div>
+                            <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "8px" }}>
+                              <div>
+                                <span style={{ fontSize: "0.7rem", color: "var(--text-muted)" }}>Weight</span>
+                                <select
+                                  className="input"
+                                  value={defaultSongSettings.introTopFontWeight || "900"}
+                                  onChange={(e) => updateActiveSongSettings({ introTopFontWeight: e.target.value })}
+                                >
+                                  <option value="600">Semi-Bold</option>
+                                  <option value="700">Bold</option>
+                                  <option value="800">Extra-Bold</option>
+                                  <option value="900">Black (900)</option>
+                                </select>
+                              </div>
+                              <div>
+                                <span style={{ fontSize: "0.7rem", color: "var(--text-muted)" }}>Case</span>
+                                <select
+                                  className="input"
+                                  value={defaultSongSettings.introTopTransform || "uppercase"}
+                                  onChange={(e) => updateActiveSongSettings({ introTopTransform: e.target.value as any })}
+                                >
+                                  <option value="uppercase">UPPERCASE</option>
+                                  <option value="capitalize">Capitalize</option>
+                                  <option value="none">Normal</option>
+                                  <option value="lowercase">lowercase</option>
+                                </select>
+                              </div>
+                            </div>
+                            <div>
+                              <span style={{ fontSize: "0.7rem", color: "var(--text-muted)" }}>Font (Google Fonts)</span>
+                              <select
+                                className="input"
+                                value={defaultSongSettings.introTopFontFamily || ""}
+                                onChange={(e) => updateActiveSongSettings({ introTopFontFamily: e.target.value })}
+                              >
+                                <option value="">Default Lyrics Font</option>
+                                <option value="'Montserrat', sans-serif">Montserrat</option>
+                                <option value="'Archivo Black', sans-serif">Archivo Black</option>
+                                <option value="'Anton', sans-serif">Anton</option>
+                                <option value="'Bebas Neue', sans-serif">Bebas Neue</option>
+                                <option value="'Oswald', sans-serif">Oswald</option>
+                                <option value="'Poppins', sans-serif">Poppins</option>
+                                <option value="'Rubik', sans-serif">Rubik</option>
+                                <option value="'Outfit', sans-serif">Outfit</option>
+                                <option value="'Inter', sans-serif">Inter</option>
+                              </select>
+                            </div>
+                          </div>
+
+                          {/* Bottom Text (Role / Message) Styling */}
+                          <div style={{ background: "rgba(255,255,255,0.03)", border: "1px solid rgba(255,255,255,0.08)", borderRadius: "8px", padding: "12px", display: "flex", flexDirection: "column", gap: "8px" }}>
+                            <span style={{ fontSize: "0.76rem", fontWeight: 700, color: "#fbbf24", textTransform: "uppercase", letterSpacing: "0.05em" }}>
+                              Bottom Text (Line 2 — Role/Info)
+                            </span>
+                            <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "8px" }}>
+                              <div>
+                                <span style={{ fontSize: "0.7rem", color: "var(--text-muted)" }}>Color</span>
+                                <input
+                                  type="color"
+                                  className="input"
+                                  style={{ padding: "0", height: "32px" }}
+                                  value={defaultSongSettings.introBottomColor || "#fbbf24"}
+                                  onChange={(e) => updateActiveSongSettings({ introBottomColor: e.target.value })}
+                                />
+                              </div>
+                              <div>
+                                <span style={{ fontSize: "0.7rem", color: "var(--text-muted)" }}>Size (cqi)</span>
+                                <input
+                                  type="number"
+                                  className="input"
+                                  min="1"
+                                  max="6"
+                                  step="0.1"
+                                  value={defaultSongSettings.introBottomFontSize ?? 1.75}
+                                  onChange={(e) => updateActiveSongSettings({ introBottomFontSize: Number(e.target.value) })}
+                                />
+                              </div>
+                            </div>
+                            <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "8px" }}>
+                              <div>
+                                <span style={{ fontSize: "0.7rem", color: "var(--text-muted)" }}>Weight</span>
+                                <select
+                                  className="input"
+                                  value={defaultSongSettings.introBottomFontWeight || "700"}
+                                  onChange={(e) => updateActiveSongSettings({ introBottomFontWeight: e.target.value })}
+                                >
+                                  <option value="400">Normal</option>
+                                  <option value="500">Medium</option>
+                                  <option value="600">Semi-Bold</option>
+                                  <option value="700">Bold</option>
+                                  <option value="800">Extra-Bold</option>
+                                  <option value="900">Black (900)</option>
+                                </select>
+                              </div>
+                              <div>
+                                <span style={{ fontSize: "0.7rem", color: "var(--text-muted)" }}>Case</span>
+                                <select
+                                  className="input"
+                                  value={defaultSongSettings.introBottomTransform || "uppercase"}
+                                  onChange={(e) => updateActiveSongSettings({ introBottomTransform: e.target.value as any })}
+                                >
+                                  <option value="uppercase">UPPERCASE</option>
+                                  <option value="capitalize">Capitalize</option>
+                                  <option value="none">Normal</option>
+                                  <option value="lowercase">lowercase</option>
+                                </select>
+                              </div>
+                            </div>
+                            <div>
+                              <span style={{ fontSize: "0.7rem", color: "var(--text-muted)" }}>Font (Google Fonts)</span>
+                              <select
+                                className="input"
+                                value={defaultSongSettings.introBottomFontFamily || ""}
+                                onChange={(e) => updateActiveSongSettings({ introBottomFontFamily: e.target.value })}
+                              >
+                                <option value="">Default Lyrics Font</option>
+                                <option value="'Montserrat', sans-serif">Montserrat</option>
+                                <option value="'Archivo Black', sans-serif">Archivo Black</option>
+                                <option value="'Anton', sans-serif">Anton</option>
+                                <option value="'Bebas Neue', sans-serif">Bebas Neue</option>
+                                <option value="'Oswald', sans-serif">Oswald</option>
+                                <option value="'Poppins', sans-serif">Poppins</option>
+                                <option value="'Rubik', sans-serif">Rubik</option>
+                                <option value="'Outfit', sans-serif">Outfit</option>
+                                <option value="'Inter', sans-serif">Inter</option>
+                              </select>
+                            </div>
+                          </div>
                         </div>
                       </div>
                     </div>
@@ -9527,6 +9730,37 @@ export default function ControlPanel() {
                       title="Configure Unified Lower-Third Broadcast Theme & Opacity in Settings"
                     >
                       LT Theme
+                    </button>
+                  )}
+                  {activeLayout === "LT" && !isBibleContext && (
+                    <button
+                      className="action-btn"
+                      style={{
+                        padding: "4px 10px",
+                        fontSize: "0.78rem",
+                        borderRadius: "6px",
+                        borderColor: defaultSongSettings.introLowerThirdMode
+                          ? "#fbbf24"
+                          : "rgba(255,255,255,0.12)",
+                        background: defaultSongSettings.introLowerThirdMode
+                          ? "rgba(245, 158, 11, 0.2)"
+                          : undefined,
+                        color: defaultSongSettings.introLowerThirdMode
+                          ? "#fde68a"
+                          : undefined,
+                      }}
+                      onClick={() => {
+                        const next = !defaultSongSettings.introLowerThirdMode;
+                        updateActiveSongSettings({
+                          introLowerThirdMode: next,
+                          ...(next && (!defaultSongSettings.songLowerThirdTheme || defaultSongSettings.songLowerThirdTheme === "none")
+                            ? { songLowerThirdTheme: "grace-gold" }
+                            : {}),
+                        });
+                      }}
+                      title="Toggle 2-Line Introduction Lower-Third Mode (Line 1 = Large Name, Line 2 = Role/Topic)"
+                    >
+                      Intro: {defaultSongSettings.introLowerThirdMode ? "ON" : "OFF"}
                     </button>
                   )}
                 </div>

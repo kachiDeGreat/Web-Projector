@@ -73,6 +73,17 @@ export interface SongSettings {
   songBannerBottomOffset?: number;
   songFontFamily?: string;
   songLtEntryAnimation?: LtEntryAnimation;
+  introLowerThirdMode?: boolean;
+  introTopColor?: string;
+  introTopFontSize?: number;
+  introTopFontWeight?: string;
+  introTopFontFamily?: string;
+  introTopTransform?: 'none' | 'uppercase' | 'capitalize' | 'lowercase';
+  introBottomColor?: string;
+  introBottomFontSize?: number;
+  introBottomFontWeight?: string;
+  introBottomFontFamily?: string;
+  introBottomTransform?: 'none' | 'uppercase' | 'capitalize' | 'lowercase';
 }
 
 export interface GlobalDisplaySettings {
@@ -147,6 +158,17 @@ export const defaultSongSettings: SongSettings = {
   songBannerBottomOffset: 1.5,
   songFontFamily: '',
   songLtEntryAnimation: 'slide-up',
+  introLowerThirdMode: false,
+  introTopColor: '#FFFFFF',
+  introTopFontSize: 3.2,
+  introTopFontWeight: '900',
+  introTopFontFamily: '',
+  introTopTransform: 'uppercase',
+  introBottomColor: '#fbbf24',
+  introBottomFontSize: 1.75,
+  introBottomFontWeight: '700',
+  introBottomFontFamily: '',
+  introBottomTransform: 'uppercase',
 };
 
 export const defaultGlobalSettings: GlobalDisplaySettings = {
