@@ -1,34 +1,38 @@
 {
   "version": "1.0",
-  "updatedAt": "2026-11-28T20:57:31.517Z",
+  "updatedAt": "2026-12-05T00:47:53.925Z",
   "bibleSettings": {
-    "layout": "FS",
+    "layout": "LT",
     "verticalAlign": "bottom",
-    "horizontalAlign": "center",
+    "horizontalAlign": "left",
     "linesMode": 2,
     "bibleFontSize": 3,
-    "bibleFontWeight": "600",
+    "bibleFontWeight": "900",
     "bibleTextTransform": "none",
-    "bibleLowerThirdStyle": "theme-3",
+    "bibleLowerThirdStyle": "broadcast-inline",
     "lowerThirdWidth": 100,
     "enableLowerThirdBg": true,
     "lowerThirdBgColor": "#000000",
-    "lowerThirdBgOpacity": 50,
+    "lowerThirdBgOpacity": 100,
     "lowerThirdPadding": 3,
     "refFontSize": 3,
     "refPosition": "bottom",
     "refAlign": "right",
     "refTextTransform": "uppercase",
-    "refFontWeight": "bold",
+    "refFontWeight": "800",
     "refColor": "#ffd500",
     "animation": "none",
     "bibleAutoFitFontSize": true,
+    "bibleBannerPalette": "grace-gold",
+    "bibleLogoEnabled": false,
+    "bibleLogoPosition": "right",
+    "bibleLtEntryAnimation": "wipe-left",
     "showVerseNumber": true
   },
   "defaultSongSettings": {
-    "layout": "FS",
+    "layout": "LT",
     "verticalAlign": "bottom",
-    "horizontalAlign": "center",
+    "horizontalAlign": "left",
     "linesMode": 2,
     "songFontSize": 3.4,
     "songFontWeight": "800",
@@ -36,320 +40,89 @@
     "enableKineticTypography": false,
     "kineticTempo": "fast",
     "animation": "none",
-    "animationTemplate": "guessing-kinetic"
+    "animationTemplate": "guessing-kinetic",
+    "songLowerThirdTheme": "grace-gold",
+    "songLogoEnabled": false,
+    "songLogoPosition": "left",
+    "songLogoUrl": "/logos/grace-consulate.jpg",
+    "songBannerWidth": 100,
+    "songBannerOpacity": 100,
+    "songBannerBottomOffset": 5.5,
+    "songFontFamily": "",
+    "songLtEntryAnimation": "wipe-left"
   },
   "globalSettings": {
-    "fontFamily": "Arial, sans-serif",
+    "fontFamily": "'Montserrat', sans-serif",
     "textColor": "#FFFFFF",
-    "shadowIntensity": 100,
-    "transparentBackground": false,
+    "shadowIntensity": 0,
+    "transparentBackground": true,
     "paddingLR": 0,
     "backgroundMode": "solid",
     "backgroundColor": "#000000",
     "backgroundUrl": "/backgrounds/celestial-glow.svg",
     "backgroundDim": 26,
     "enableTextOutline": true,
-    "textOutlineWidth": 0.25,
+    "textOutlineWidth": 0.04,
     "textOutlineColor": "#000000"
   },
   "liveState": {
-    "fontFamily": "Arial, sans-serif",
+    "fontFamily": "'Montserrat', sans-serif",
     "textColor": "#FFFFFF",
-    "shadowIntensity": 100,
-    "transparentBackground": false,
+    "shadowIntensity": 0,
+    "transparentBackground": true,
     "paddingLR": 0,
     "backgroundMode": "solid",
     "backgroundColor": "#000000",
     "backgroundUrl": "/backgrounds/celestial-glow.svg",
     "backgroundDim": 26,
     "enableTextOutline": true,
-    "textOutlineWidth": 0.25,
+    "textOutlineWidth": 0.04,
     "textOutlineColor": "#000000",
-    "layout": "FS",
+    "layout": "LT",
     "verticalAlign": "bottom",
-    "horizontalAlign": "center",
+    "horizontalAlign": "left",
     "linesMode": 2,
     "bibleFontSize": 3,
-    "bibleFontWeight": "600",
+    "bibleFontWeight": "900",
     "bibleTextTransform": "none",
-    "bibleLowerThirdStyle": "theme-3",
+    "bibleLowerThirdStyle": "broadcast-inline",
     "lowerThirdWidth": 100,
     "enableLowerThirdBg": true,
     "lowerThirdBgColor": "#000000",
-    "lowerThirdBgOpacity": 50,
+    "lowerThirdBgOpacity": 100,
     "lowerThirdPadding": 3,
     "refFontSize": 3,
     "refPosition": "bottom",
     "refAlign": "right",
     "refTextTransform": "uppercase",
-    "refFontWeight": "bold",
+    "refFontWeight": "800",
     "refColor": "#ffd500",
     "animation": "none",
     "bibleAutoFitFontSize": true,
+    "bibleBannerPalette": "grace-gold",
+    "bibleLogoEnabled": false,
+    "bibleLogoPosition": "right",
+    "bibleLtEntryAnimation": "wipe-left",
     "showVerseNumber": true,
     "songFontSize": 3.4,
     "songFontWeight": "800",
     "songTextTransform": "uppercase",
-    "enableKineticTypography": true,
+    "enableKineticTypography": false,
     "kineticTempo": "fast",
     "animationTemplate": "guessing-kinetic",
-    "slideLineColors": {
-      "0": [
-        "#FFFFFF",
-        "#FFD700"
-      ],
-      "1": [
-        "#FFFFFF",
-        "#FFD700"
-      ],
-      "2": [
-        "#FFFFFF",
-        "#FFD700"
-      ],
-      "3": [
-        "#FFFFFF",
-        "#FFD700"
-      ],
-      "4": [
-        "#FFFFFF",
-        "#FFD700"
-      ],
-      "5": [
-        "#FFFFFF",
-        "#FFD700"
-      ],
-      "6": [
-        "#FFFFFF",
-        "#FFD700"
-      ],
-      "7": [
-        "#FFFFFF",
-        "#FFD700"
-      ],
-      "8": [
-        "#FFFFFF",
-        "#FFD700"
-      ],
-      "9": [
-        "#FFFFFF",
-        "#FFD700"
-      ],
-      "10": [
-        "#FFFFFF",
-        "#FFD700"
-      ],
-      "11": [
-        "#FFFFFF",
-        "#FFD700"
-      ],
-      "12": [
-        "#FFFFFF",
-        "#FFD700"
-      ],
-      "13": [
-        "#FFFFFF",
-        "#FFD700"
-      ],
-      "14": [
-        "#FFFFFF",
-        "#FFD700"
-      ],
-      "15": [
-        "#FFFFFF",
-        "#FFD700"
-      ],
-      "16": [
-        "#FFFFFF",
-        "#FFD700"
-      ],
-      "17": [
-        "#FFFFFF"
-      ],
-      "18": [
-        "#FFFFFF",
-        "#FFD700"
-      ],
-      "19": [
-        "#FFFFFF",
-        "#FFD700"
-      ],
-      "20": [
-        "#FFFFFF",
-        "#FFD700"
-      ],
-      "21": [
-        "#FFFFFF",
-        "#FFD700"
-      ],
-      "22": [
-        "#FFFFFF",
-        "#FFD700"
-      ],
-      "23": [
-        "#FFFFFF"
-      ],
-      "24": [
-        "#FFFFFF",
-        "#FFD700"
-      ],
-      "25": [
-        "#FFFFFF",
-        "#FFD700"
-      ],
-      "26": [
-        "#FFFFFF",
-        "#FFD700"
-      ],
-      "27": [
-        "#FFFFFF",
-        "#FFD700"
-      ],
-      "28": [
-        "#FFFFFF",
-        "#FFD700"
-      ],
-      "29": [
-        "#FFFFFF",
-        "#FFD700"
-      ],
-      "30": [
-        "#FFFFFF",
-        "#FFD700"
-      ],
-      "31": [
-        "#FFFFFF",
-        "#FFD700"
-      ],
-      "32": [
-        "#FFFFFF",
-        "#FFD700"
-      ],
-      "33": [
-        "#FFFFFF",
-        "#FFD700"
-      ],
-      "34": [
-        "#FFFFFF",
-        "#FFD700"
-      ],
-      "35": [
-        "#FFFFFF",
-        "#FFD700"
-      ],
-      "36": [
-        "#FFFFFF",
-        "#FFD700"
-      ],
-      "37": [
-        "#FFFFFF",
-        "#FFD700"
-      ],
-      "38": [
-        "#FFFFFF",
-        "#FFD700"
-      ],
-      "39": [
-        "#FFFFFF",
-        "#FFD700"
-      ],
-      "40": [
-        "#FFFFFF",
-        "#FFD700"
-      ],
-      "41": [
-        "#FFFFFF",
-        "#FFD700"
-      ],
-      "42": [
-        "#FFFFFF",
-        "#FFD700"
-      ],
-      "43": [
-        "#FFFFFF",
-        "#FFD700"
-      ],
-      "44": [
-        "#FFFFFF",
-        "#FFD700"
-      ],
-      "45": [
-        "#FFFFFF",
-        "#FFD700"
-      ],
-      "46": [
-        "#FFFFFF",
-        "#FFD700"
-      ],
-      "47": [
-        "#FFFFFF",
-        "#FFD700"
-      ],
-      "48": [
-        "#FFFFFF",
-        "#FFD700"
-      ],
-      "49": [
-        "#FFFFFF",
-        "#FFD700"
-      ],
-      "50": [
-        "#FFFFFF",
-        "#FFD700"
-      ],
-      "51": [
-        "#FFFFFF",
-        "#FFD700"
-      ],
-      "52": [
-        "#FFFFFF",
-        "#FFD700"
-      ],
-      "53": [
-        "#FFFFFF",
-        "#FFD700"
-      ],
-      "54": [
-        "#FFFFFF",
-        "#FFD700"
-      ],
-      "55": [
-        "#FFFFFF",
-        "#FFD700"
-      ],
-      "56": [
-        "#FFFFFF",
-        "#FFD700"
-      ],
-      "57": [
-        "#FFFFFF",
-        "#FFD700"
-      ],
-      "58": [
-        "#FFFFFF",
-        "#FFD700"
-      ],
-      "59": [
-        "#FFFFFF",
-        "#FFD700"
-      ],
-      "60": [
-        "#FFFFFF",
-        "#FFD700"
-      ],
-      "61": [
-        "#FFFFFF",
-        "#FFD700"
-      ],
-      "62": [
-        "#FFFFFF"
-      ]
-    },
-    "lineColorsPattern": [
-      "#FFFFFF",
-      "#FFD700"
-    ],
+    "songLowerThirdTheme": "grace-gold",
+    "songLogoEnabled": false,
+    "songLogoPosition": "left",
+    "songLogoUrl": "/logos/grace-consulate.jpg",
+    "songBannerWidth": 100,
+    "songBannerOpacity": 100,
+    "songBannerBottomOffset": 5.5,
+    "songFontFamily": "",
+    "songLtEntryAnimation": "wipe-left",
+    "slideLineColors": {},
+    "lineColorsPattern": [],
     "type": "song",
-    "title": "OFFERING",
-    "text": "Holloweth be your name Holloweth be your name _1"
+    "title": "pastor names",
+    "text": "PASTOR. LAWRENCE AGBATA\nLead Pastor Grace Consulate Calabar"
   }
 }

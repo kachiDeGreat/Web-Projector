@@ -2,6 +2,16 @@ import React, { createContext, useContext, useState, useEffect, ReactNode, useRe
 import { updateLiveState, subscribeToLiveState } from '../services/dbService';
 import { settingsService, SuperSettingsPayload } from '../services/settingsService';
 
+export type LtEntryAnimation = 'none' | 'slide-up' | 'wipe-left' | 'zoom-pop' | 'fade';
+
+export type BibleBannerPalette =
+  | 'default'
+  | 'grace-gold'
+  | 'experience-crimson'
+  | 'royal-midnight'
+  | 'emerald-broadcast'
+  | 'obsidian-glass';
+
 export interface BibleSettings {
   layout: 'FS' | 'LT';
   verticalAlign: 'top' | 'middle' | 'bottom';
@@ -10,7 +20,11 @@ export interface BibleSettings {
   bibleFontSize: number;
   bibleFontWeight: string;
   bibleTextTransform: 'none' | 'uppercase' | 'capitalize' | 'lowercase';
-  bibleLowerThirdStyle: 'theme-1' | 'theme-2' | 'theme-3' | 'theme-4' | 'theme-5' | 'torn-edge' | 'none';
+  bibleLowerThirdStyle: 'theme-1' | 'theme-2' | 'theme-3' | 'theme-4' | 'theme-5' | 'torn-edge' | 'broadcast-inline' | 'none';
+  bibleBannerPalette?: BibleBannerPalette;
+  bibleLogoEnabled?: boolean;
+  bibleLogoPosition?: 'left' | 'right';
+  bibleLtEntryAnimation?: LtEntryAnimation;
   lowerThirdWidth: number;
   enableLowerThirdBg: boolean;
   lowerThirdBgColor: string;
@@ -24,7 +38,16 @@ export interface BibleSettings {
   refColor: string;
   animation: 'none' | 'fade' | 'slide' | 'zoom';
   bibleAutoFitFontSize: boolean;
+  showVerseNumber?: boolean;
 }
+
+export type SongLowerThirdTheme =
+  | 'none'
+  | 'grace-gold'
+  | 'experience-crimson'
+  | 'royal-midnight'
+  | 'emerald-broadcast'
+  | 'obsidian-glass';
 
 export interface SongSettings {
   layout: 'FS' | 'LT';
@@ -41,6 +64,15 @@ export interface SongSettings {
   lineColors?: string[];
   slideLineColors?: { [slideIndex: number]: string[] };
   lineColorsPattern?: string[];
+  songLowerThirdTheme?: SongLowerThirdTheme;
+  songLogoEnabled?: boolean;
+  songLogoPosition?: 'left' | 'right';
+  songLogoUrl?: string;
+  songBannerWidth?: number;
+  songBannerOpacity?: number;
+  songBannerBottomOffset?: number;
+  songFontFamily?: string;
+  songLtEntryAnimation?: LtEntryAnimation;
 }
 
 export interface GlobalDisplaySettings {
@@ -87,6 +119,11 @@ export const defaultBibleSettings: BibleSettings = {
   refColor: '#FFFFFF',
   animation: 'none',
   bibleAutoFitFontSize: true,
+  bibleBannerPalette: 'grace-gold',
+  bibleLogoEnabled: true,
+  bibleLogoPosition: 'right',
+  bibleLtEntryAnimation: 'slide-up',
+  showVerseNumber: true,
 };
 
 export const defaultSongSettings: SongSettings = {
@@ -101,6 +138,15 @@ export const defaultSongSettings: SongSettings = {
   kineticTempo: 'fast',
   animation: 'none',
   animationTemplate: 'guessing-kinetic',
+  songLowerThirdTheme: 'none',
+  songLogoEnabled: true,
+  songLogoPosition: 'left',
+  songLogoUrl: '/logos/grace-consulate.jpg',
+  songBannerWidth: 100,
+  songBannerOpacity: 100,
+  songBannerBottomOffset: 1.5,
+  songFontFamily: '',
+  songLtEntryAnimation: 'slide-up',
 };
 
 export const defaultGlobalSettings: GlobalDisplaySettings = {

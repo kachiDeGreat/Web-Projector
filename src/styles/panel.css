@@ -1188,3 +1188,380 @@
   white-space: nowrap;
   box-shadow: 0 4px 6px rgba(0,0,0,0.3);
 }
+
+/* =========================================================
+   LYRICS-ONLY LOWER-THIRD BROADCAST BANNERS & CIRCLE LOGO
+   ========================================================= */
+.song-banner-box {
+  position: relative;
+  overflow: hidden !important;
+  border-radius: 0 !important;
+  border: none !important;
+  min-height: 9.8cqi;
+  box-shadow: 0 1.2cqi 3cqi rgba(0, 0, 0, 0.72);
+}
+
+.song-banner-box::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(
+    115deg,
+    transparent 0%,
+    transparent 74%,
+    rgba(255, 255, 255, 0.05) 74.5%,
+    rgba(255, 255, 255, 0.09) 79%,
+    transparent 79.5%,
+    transparent 83%,
+    rgba(255, 255, 255, 0.04) 83.5%,
+    transparent 88%
+  );
+  z-index: 0;
+}
+
+.song-banner-inner {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  width: 100%;
+  gap: 2cqi;
+}
+
+.song-banner-logo-box {
+  width: 6.4cqi;
+  min-width: 6.4cqi;
+  height: 6.4cqi;
+  border-radius: 50% !important;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  background: #050507;
+  border: none !important;
+  box-shadow: 0 0.4cqi 1.4cqi rgba(0, 0, 0, 0.65);
+}
+
+.song-banner-logo-box img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.song-banner-logo-spacer {
+  width: 6.4cqi;
+  min-width: 6.4cqi;
+  flex-shrink: 0;
+}
+
+.song-banner-box .projected-text {
+  font-weight: 900 !important;
+  letter-spacing: 0.02cqi;
+}
+
+/* Theme 1: Grace Consulate Gold (Logo Palette) */
+.song-banner-grace-gold {
+  background: linear-gradient(
+    90deg,
+    #070709 0%,
+    #15110a 28%,
+    #201608 55%,
+    #28130a 78%,
+    #2b0912 92%,
+    #0b090c 100%
+  ) !important;
+}
+
+.song-banner-grace-gold .song-banner-logo-box {
+  box-shadow: 0 0 1.6cqi rgba(245, 158, 11, 0.35), 0 0.4cqi 1.2cqi rgba(0, 0, 0, 0.7);
+}
+
+/* Theme 2: Experience Crimson (Broadcast Gradient) */
+.song-banner-experience-crimson {
+  background: linear-gradient(
+    90deg,
+    #1b0515 0%,
+    #450b2b 26%,
+    #7f1239 58%,
+    #9f1239 82%,
+    #260717 100%
+  ) !important;
+}
+
+/* Theme 3: Royal Midnight */
+.song-banner-royal-midnight {
+  background: linear-gradient(
+    90deg,
+    #050a18 0%,
+    #0f172a 28%,
+    #1e3a8a 64%,
+    #1d4ed8 84%,
+    #070e20 100%
+  ) !important;
+}
+
+/* Theme 4: Emerald Broadcast */
+.song-banner-emerald-broadcast {
+  background: linear-gradient(
+    90deg,
+    #03120e 0%,
+    #064e3b 32%,
+    #047857 68%,
+    #065f46 88%,
+    #020e0b 100%
+  ) !important;
+}
+
+/* Theme 5: Obsidian Glass */
+.song-banner-obsidian-glass {
+  background: linear-gradient(
+    90deg,
+    #09090b 0%,
+    #18181b 32%,
+    #27272a 66%,
+    #18181b 90%,
+    #09090b 100%
+  ) !important;
+}
+
+/* =========================================================
+   BIBLE LOWER-THIRD BROADCAST PALETTES (LOGO & THEMES)
+   ========================================================= */
+.bible-palette-grace-gold .projected-box {
+  background: linear-gradient(
+    90deg,
+    #070709 0%,
+    #15110a 28%,
+    #201608 55%,
+    #28130a 78%,
+    #2b0912 92%,
+    #0b090c 100%
+  ) !important;
+  border: none !important;
+  box-shadow: 0 1.2cqi 3cqi rgba(0, 0, 0, 0.72);
+}
+.bible-palette-grace-gold .projected-title {
+  background: linear-gradient(135deg, #fbbf24, #d97706) !important;
+  color: #09090b !important;
+  font-weight: 800 !important;
+}
+
+.bible-palette-experience-crimson .projected-box {
+  background: linear-gradient(
+    90deg,
+    #1b0515 0%,
+    #450b2b 26%,
+    #7f1239 58%,
+    #9f1239 82%,
+    #260717 100%
+  ) !important;
+  border: none !important;
+  box-shadow: 0 1.2cqi 3cqi rgba(0, 0, 0, 0.72);
+}
+.bible-palette-experience-crimson .projected-title {
+  background: linear-gradient(135deg, #e11d48, #9f1239) !important;
+  color: #ffffff !important;
+}
+
+.bible-palette-royal-midnight .projected-box {
+  background: linear-gradient(
+    90deg,
+    #050a18 0%,
+    #0f172a 28%,
+    #1e3a8a 64%,
+    #1d4ed8 84%,
+    #070e20 100%
+  ) !important;
+  border: none !important;
+  box-shadow: 0 1.2cqi 3cqi rgba(0, 0, 0, 0.72);
+}
+.bible-palette-royal-midnight .projected-title {
+  background: linear-gradient(135deg, #38bdf8, #1d4ed8) !important;
+  color: #ffffff !important;
+}
+
+.bible-palette-emerald-broadcast .projected-box {
+  background: linear-gradient(
+    90deg,
+    #03120e 0%,
+    #064e3b 32%,
+    #047857 68%,
+    #065f46 88%,
+    #020e0b 100%
+  ) !important;
+  border: none !important;
+  box-shadow: 0 1.2cqi 3cqi rgba(0, 0, 0, 0.72);
+}
+.bible-palette-emerald-broadcast .projected-title {
+  background: linear-gradient(135deg, #34d399, #059669) !important;
+  color: #022c22 !important;
+}
+
+.bible-palette-obsidian-glass .projected-box {
+  background: linear-gradient(
+    90deg,
+    #09090b 0%,
+    #18181b 32%,
+    #27272a 66%,
+    #18181b 90%,
+    #09090b 100%
+  ) !important;
+  border: none !important;
+  box-shadow: 0 1.2cqi 3cqi rgba(0, 0, 0, 0.72);
+}
+.bible-palette-obsidian-glass .projected-title {
+  background: linear-gradient(135deg, #f4f4f5, #a1a1aa) !important;
+  color: #09090b !important;
+}
+
+/* Broadcast Inline Bible LT (Reference Left + Verse Center + Circle Logo Right) */
+.broadcast-inline .projected-box {
+  border-radius: 0 !important;
+  border: none !important;
+  min-height: 9.8cqi;
+}
+.broadcast-inline-row {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  width: 100%;
+  gap: 2.4cqi;
+}
+.broadcast-inline-ref {
+  flex-shrink: 0;
+  max-width: 24cqi;
+  line-height: 1.2;
+  white-space: normal;
+  text-align: left;
+  background: transparent !important;
+  box-shadow: none !important;
+  padding: 0 !important;
+  margin: 0 !important;
+}
+
+/* Background Layer with Independent Opacity (Text & Logo Stay 100% Crisp) */
+.banner-bg-layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+}
+.banner-bg-grace-gold {
+  background: linear-gradient(
+    90deg,
+    #070709 0%,
+    #15110a 28%,
+    #201608 55%,
+    #28130a 78%,
+    #2b0912 92%,
+    #0b090c 100%
+  );
+}
+.banner-bg-experience-crimson {
+  background: linear-gradient(
+    90deg,
+    #1b0515 0%,
+    #450b2b 26%,
+    #7f1239 58%,
+    #9f1239 82%,
+    #260717 100%
+  );
+}
+.banner-bg-royal-midnight {
+  background: linear-gradient(
+    90deg,
+    #050a18 0%,
+    #0f172a 28%,
+    #1e3a8a 64%,
+    #1d4ed8 84%,
+    #070e20 100%
+  );
+}
+.banner-bg-emerald-broadcast {
+  background: linear-gradient(
+    90deg,
+    #03120e 0%,
+    #064e3b 32%,
+    #047857 68%,
+    #065f46 88%,
+    #020e0b 100%
+  );
+}
+.banner-bg-obsidian-glass {
+  background: linear-gradient(
+    90deg,
+    #09090b 0%,
+    #18181b 32%,
+    #27272a 66%,
+    #18181b 90%,
+    #09090b 100%
+  );
+}
+
+.song-banner-box.has-banner-bg-layer,
+.bible-palette-active .projected-box {
+  background: transparent !important;
+}
+
+/* Chopped "G" Logo Edge Watermark + Diagonal Dark Translucent Wing */
+.banner-edge-watermark-wrap {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 0;
+}
+.banner-edge-watermark-wrap::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    122deg,
+    transparent 0%,
+    transparent 82%,
+    rgba(0, 0, 0, 0.48) 82.2%,
+    rgba(0, 0, 0, 0.72) 100%
+  );
+}
+.banner-edge-g-mark {
+  position: absolute;
+  right: -2.2cqi;
+  top: 50%;
+  transform: translateY(-50%) rotate(-8deg);
+  width: 13.5cqi;
+  height: 7.4cqi;
+  -webkit-mask-image: url('/logos/grace-g-mark.png');
+  mask-image: url('/logos/grace-g-mark.png');
+  -webkit-mask-size: contain;
+  mask-size: contain;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  -webkit-mask-position: center;
+  mask-position: center;
+  opacity: 0.92;
+}
+
+.song-banner-grace-gold .banner-edge-g-mark,
+.bible-palette-grace-gold .banner-edge-g-mark {
+  background: linear-gradient(135deg, #fbbf24 0%, #d97706 60%, #92400e 100%);
+}
+.song-banner-experience-crimson .banner-edge-g-mark,
+.bible-palette-experience-crimson .banner-edge-g-mark {
+  background: linear-gradient(135deg, #f43f5e 0%, #be123c 65%, #881337 100%);
+}
+.song-banner-royal-midnight .banner-edge-g-mark,
+.bible-palette-royal-midnight .banner-edge-g-mark {
+  background: linear-gradient(135deg, #38bdf8 0%, #2563eb 65%, #1e3a8a 100%);
+}
+.song-banner-emerald-broadcast .banner-edge-g-mark,
+.bible-palette-emerald-broadcast .banner-edge-g-mark {
+  background: linear-gradient(135deg, #34d399 0%, #059669 65%, #064e3b 100%);
+}
+.song-banner-obsidian-glass .banner-edge-g-mark,
+.bible-palette-obsidian-glass .banner-edge-g-mark {
+  background: linear-gradient(135deg, #f4f4f5 0%, #a1a1aa 70%, #52525b 100%);
+}

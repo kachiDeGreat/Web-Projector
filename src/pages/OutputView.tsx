@@ -1,4 +1,4 @@
-import { useEffect } from "react";
+import { useEffect, useLayoutEffect, useRef } from "react";
 import { useLive } from "../store/LiveContext";
 import { AnimatedLyric } from "../components/AnimatedLyric";
 import { motion, AnimatePresence } from "framer-motion";
@@ -46,6 +46,68 @@ export const calculateAutoFitBibleFontSize = (text: string): number => {
 
 const OutputView = ({ isPreview = false }: { isPreview?: boolean }) => {
   const { liveState } = useLive();
+
+  const wasLtActiveRef = useRef(false);
+  const ltSessionIdRef = useRef(0);
+  const ltBoxRef = useRef<HTMLDivElement>(null);
+  const ltTextRef = useRef<HTMLDivElement>(null);
+
+  useLayoutEffect(() => {
+    const boxEl = ltBoxRef.current;
+    const textEl = ltTextRef.current;
+    if (!boxEl || !textEl) return;
+    if (liveState?.layout !== "LT" || liveState?.type === "clear") return;
+    if (liveState?.type === "song" && liveState?.enableKineticTypography) return;
+
+    const isSong = liveState.type === "song";
+    const baseCqi = isSong
+      ? (liveState.songFontSize ?? 5.5) * 0.6
+      : Math.max((liveState.bibleFontSize ?? 3) * 0.65, 2.25);
+
+    textEl.style.fontSize = `${baseCqi}cqi`;
+
+    const boxHeight = boxEl.clientHeight;
+    const hasInlineRef =
+      isSong || liveState.bibleLowerThirdStyle === "broadcast-inline";
+    const maxH = hasInlineRef ? boxHeight * 0.86 : boxHeight * 0.72;
+    const minCqi = isSong ? 1.05 : 1.0;
+
+    let current = baseCqi;
+    let guard = 0;
+    while (guard < 30 && current > minCqi) {
+      const overflowsHeight = maxH > 0 && textEl.scrollHeight > maxH + 1;
+      const overflowsWidth = isSong && textEl.scrollWidth > textEl.clientWidth + 1;
+      if (!overflowsHeight && !overflowsWidth) break;
+      current = Math.max(minCqi, current - 0.1);
+      textEl.style.fontSize = `${current.toFixed(2)}cqi`;
+      guard++;
+    }
+  }, [
+    liveState?.text,
+    liveState?.title,
+    liveState?.type,
+    liveState?.layout,
+    liveState?.bibleFontSize,
+    liveState?.songFontSize,
+    liveState?.bibleLowerThirdStyle,
+    liveState?.lowerThirdWidth,
+    liveState?.songBannerWidth,
+    liveState?.linesMode,
+    liveState?.enableKineticTypography,
+    liveState?.songLowerThirdTheme,
+    liveState?.bibleBannerPalette,
+    liveState?.songFontFamily,
+    liveState?.fontFamily,
+  ]);
+  const isLtActiveNow =
+    !isPreview &&
+    liveState?.type !== "clear" &&
+    liveState?.layout === "LT" &&
+    !(liveState?.type === "song" && liveState?.enableKineticTypography);
+  if (isLtActiveNow && !wasLtActiveRef.current) {
+    ltSessionIdRef.current += 1;
+  }
+  wasLtActiveRef.current = isLtActiveNow;
 
   const isExternalWindow = new URLSearchParams(window.location.search).get("autoFullscreen") === "true";
 
@@ -197,13 +259,19 @@ const OutputView = ({ isPreview = false }: { isPreview?: boolean }) => {
   const renderProjectedContent = (state: any) => {
     if (!state || state.type === "clear") return null;
 
+    const isKinetic = state.type === "song" && state.enableKineticTypography;
+    const songBannerTheme =
+      state.type === "song" && state.layout === "LT" && !isKinetic
+        ? state.songLowerThirdTheme || "none"
+        : "none";
+    const hasSongBanner = songBannerTheme !== "none" && !isKinetic;
+
     const isBgTransparent =
       state.type === "song"
-        ? true
+        ? !hasSongBanner
         : state.layout === "LT"
           ? !state.enableLowerThirdBg
           : state.transparentBackground;
-    const isKinetic = state.type === "song" && state.enableKineticTypography;
 
     let bgClass = isBgTransparent ? "transparent" : "normal";
     if (
@@ -215,7 +283,34 @@ const OutputView = ({ isPreview = false }: { isPreview?: boolean }) => {
       bgClass = "torn-edge";
     }
 
-    const themeClass = state.layout === "LT" && state.type === "bible" && state.bibleLowerThirdStyle !== "none" ? state.bibleLowerThirdStyle : "";
+    const biblePalette =
+      state.type === "bible" &&
+      state.layout === "LT" &&
+      !isBgTransparent &&
+      state.bibleLowerThirdStyle !== "theme-5"
+        ? state.bibleBannerPalette || "grace-gold"
+        : "default";
+    const hasBiblePalette = biblePalette !== "default";
+
+    const activeBroadcastTheme = hasSongBanner
+      ? songBannerTheme
+      : hasBiblePalette
+        ? biblePalette
+        : "none";
+    const activeBannerOpacity =
+      state.type === "bible"
+        ? state.lowerThirdBgOpacity ?? state.songBannerOpacity ?? 100
+        : state.songBannerOpacity ?? 100;
+
+    const themeParts = [
+      state.layout === "LT" &&
+      state.type === "bible" &&
+      state.bibleLowerThirdStyle !== "none"
+        ? state.bibleLowerThirdStyle
+        : "",
+      hasBiblePalette ? `bible-palette-${biblePalette} bible-palette-active` : "",
+    ].filter(Boolean);
+    const themeClass = themeParts.join(" ");
 
     const shadowIntensity = state.shadowIntensity ?? 80;
     const shadowVal =
@@ -337,41 +432,200 @@ const OutputView = ({ isPreview = false }: { isPreview?: boolean }) => {
       };
     }
 
+    const isBibleInlineBroadcast =
+      state.type === "bible" &&
+      state.layout === "LT" &&
+      state.bibleLowerThirdStyle === "broadcast-inline";
+
+    const bannerWidth = state.songBannerWidth ?? 100;
+    const isEdgeToEdgeSongBanner = hasSongBanner && bannerWidth >= 98;
+    const isEdgeToEdgeBibleBanner =
+      isBibleInlineBroadcast && (state.lowerThirdWidth ?? 100) >= 98;
+    const showBannerLogo =
+      (hasSongBanner && (state.songLogoEnabled ?? true)) ||
+      (state.type === "bible" &&
+        state.layout === "LT" &&
+        !isBgTransparent &&
+        (state.bibleLogoEnabled ?? isBibleInlineBroadcast));
+    const bannerLogoPos =
+      state.type === "bible"
+        ? state.bibleLogoPosition || "right"
+        : state.songLogoPosition || "left";
+    const songLogoSrc = state.songLogoUrl || "/logos/grace-consulate.jpg";
+
+    const effectiveFontFamily =
+      state.type === "song" && state.songFontFamily
+        ? state.songFontFamily
+        : state.fontFamily;
+
     const contentStyle: React.CSSProperties = {
       position: "absolute",
       zIndex: 2,
-      fontFamily: state.fontFamily,
-      paddingLeft: `${state.paddingLR}%`,
-      paddingRight: `${state.paddingLR}%`,
-      paddingBottom: state.layout === "LT" ? "2cqi" : "0",
+      fontFamily: effectiveFontFamily,
+      paddingLeft:
+        isEdgeToEdgeSongBanner || isEdgeToEdgeBibleBanner
+          ? "0%"
+          : `${state.paddingLR}%`,
+      paddingRight:
+        isEdgeToEdgeSongBanner || isEdgeToEdgeBibleBanner
+          ? "0%"
+          : `${state.paddingLR}%`,
+      paddingBottom: hasSongBanner
+        ? `${state.songBannerBottomOffset ?? 1.5}cqi`
+        : state.layout === "LT"
+          ? "2cqi"
+          : "0",
       inset: 0,
       background: "transparent",
       color: state.textColor || "#ffffff",
       willChange: hasAnimation ? "transform, opacity" : "auto",
     };
 
+    const resolvedVerseNum =
+      state.type === "bible"
+        ? state.verseNumber ??
+          (state.title?.match(/:(\d+)/)?.[1]
+            ? parseInt(state.title.match(/:(\d+)/)![1], 10)
+            : undefined)
+        : undefined;
+    const showBibleVerseNum =
+      state.type === "bible" &&
+      (state.showVerseNumber ?? true) &&
+      resolvedVerseNum !== undefined &&
+      typeof state.text === "string" &&
+      !state.text.trimStart().startsWith(`${resolvedVerseNum}.`);
+
+    const isFixedLtBox =
+      state.layout === "LT" &&
+      !isKinetic &&
+      (hasSongBanner ||
+        (state.type === "bible" &&
+          !isBgTransparent &&
+          state.bibleLowerThirdStyle !== "theme-5"));
+
+    const lyricTextNode = (
+      <div
+        ref={ltTextRef}
+        className="projected-text"
+        style={{
+          position: "relative",
+          zIndex: 1,
+          width:
+            showBannerLogo || isBibleInlineBroadcast
+              ? "auto"
+              : "100%",
+          flex: showBannerLogo || isBibleInlineBroadcast ? 1 : undefined,
+          minWidth: 0,
+          textAlign: isBibleInlineBroadcast
+            ? "left"
+            : (state.horizontalAlign as any),
+          color: state.textColor,
+          fontSize: computedVerseFontSize,
+          fontFamily: effectiveFontFamily,
+          whiteSpace:
+            state.type === "song" && state.layout === "LT" ? "pre" : "pre-wrap",
+          lineHeight: state.layout === "LT" ? 1.18 : 1.24,
+          letterSpacing: hasSongBanner ? "0.02cqi" : undefined,
+          textTransform:
+            state.type === "song"
+              ? state.songTextTransform !== "none"
+                ? (state.songTextTransform as any)
+                : hasSongBanner
+                  ? "uppercase"
+                  : undefined
+              : state.bibleTextTransform !== "none"
+                ? (state.bibleTextTransform as any)
+                : undefined,
+          fontWeight:
+            state.type === "song"
+              ? hasSongBanner
+                ? "900"
+                : state.songFontWeight
+              : state.bibleFontWeight,
+          ...outlineStyle,
+        }}
+      >
+        {state.type === "song" && state.enableKineticTypography ? (
+          <AnimatedLyric
+            text={state.text}
+            isEnabled={true}
+            kineticTempo={state.kineticTempo}
+            animationTemplate={state.animationTemplate}
+            disableIntro={state.animationTemplate === "zoom-in-bottom"}
+            lineColors={state.lineColors}
+          />
+        ) : state.type === "song" && state.lineColors && state.lineColors.length > 0 ? (
+          state.text.split("\n").map((line: string, idx: number) => (
+            <div
+              key={idx}
+              style={{
+                color: state.lineColors![idx] || state.textColor || "#ffffff",
+                whiteSpace: state.layout === "LT" ? "nowrap" : undefined,
+              }}
+            >
+              {line || "\u00A0"}
+            </div>
+          ))
+        ) : showBibleVerseNum ? (
+          <>
+            <span style={{ fontWeight: 800, marginRight: "0.3em" }}>
+              {resolvedVerseNum}.
+            </span>
+            {state.text}
+          </>
+        ) : (
+          state.text
+        )}
+      </div>
+    );
+
     const innerBox = (
       <div
-        className={`projected-box bg-${bgClass}`}
+        ref={ltBoxRef}
+        className={`projected-box bg-${bgClass}${
+          hasSongBanner
+            ? ` song-banner-box song-banner-${songBannerTheme} has-banner-bg-layer`
+            : ""
+        }`}
         style={{
-          width: state.layout === "LT" ? `${state.lowerThirdWidth}%` : "100%",
-          height: state.layout === "FS" ? "100%" : "auto",
-          maxHeight: state.layout === "FS" && state.verticalAlign === "middle" ? "92%" : "auto",
-          padding:
-            state.layout === "FS"
-              ? state.transparentBackground
-                ? "4cqi"
-                : "6cqi"
-              : `${state.lowerThirdPadding ?? 3}cqi 4cqi`,
+          width: hasSongBanner
+            ? `${bannerWidth}%`
+            : state.layout === "LT"
+              ? `${state.lowerThirdWidth}%`
+              : "100%",
+          height: isFixedLtBox
+            ? "11.8cqi"
+            : state.layout === "FS"
+              ? "100%"
+              : "auto",
+          minHeight: isFixedLtBox ? "11.8cqi" : undefined,
+          maxHeight: isFixedLtBox
+            ? "11.8cqi"
+            : state.layout === "FS" && state.verticalAlign === "middle"
+              ? "92%"
+              : "auto",
+          padding: hasSongBanner
+            ? "1.1cqi 13.5cqi 1.1cqi 2.5cqi"
+            : isBibleInlineBroadcast
+              ? "1.1cqi 13.5cqi 1.1cqi 2.5cqi"
+              : state.layout === "FS"
+                ? state.transparentBackground
+                  ? "4cqi"
+                  : "6cqi"
+                : hasBiblePalette
+                  ? `1.2cqi 13.5cqi 1.2cqi 4cqi`
+                  : `${state.lowerThirdPadding ?? 3}cqi 4cqi`,
           background:
-            state.layout === "LT"
-              ? bgClass === "transparent"
-                ? "transparent"
-                : getRgba(
-                    state.lowerThirdBgColor || "#000000",
-                    state.lowerThirdBgOpacity ?? 50,
-                  )
-              : "transparent",
+            hasSongBanner || hasBiblePalette
+              ? "transparent"
+              : state.layout === "LT"
+                ? bgClass === "transparent"
+                  ? "transparent"
+                  : getRgba(
+                      state.lowerThirdBgColor || "#000000",
+                      state.lowerThirdBgOpacity ?? 50,
+                    )
+                : "transparent",
           textShadow: shadowVal,
           display: "flex",
           flexDirection: "column",
@@ -390,107 +644,133 @@ const OutputView = ({ isPreview = false }: { isPreview?: boolean }) => {
                   : "center"
               : "center",
           gap: "1cqi",
+          position: "relative",
         }}
       >
-        {state.title &&
-          state.type === "bible" &&
-          state.refPosition === "top" && (
+        {(hasSongBanner || hasBiblePalette) && (
+          <>
             <div
-              className="projected-title"
-              style={{
-                width: "100%",
-                textAlign: state.refAlign as any,
-                color: state.refColor,
-                fontSize: computedRefFontSize,
-                fontFamily: state.fontFamily,
-                margin: 0,
-                marginBottom: "0.5cqi",
-                textTransform:
-                  state.refTextTransform !== "none"
-                    ? (state.refTextTransform as any)
-                    : undefined,
-                fontWeight: state.refFontWeight,
-                ...outlineStyle,
-              }}
-            >
-              {state.title}
-            </div>
-          )}
-
-        <div
-          className="projected-text"
-          style={{
-            width: "100%",
-            textAlign: state.horizontalAlign as any,
-            color: state.textColor,
-            fontSize: computedVerseFontSize,
-            fontFamily: state.fontFamily,
-            whiteSpace: "pre-wrap",
-            lineHeight: 1.28,
-            textTransform:
-              state.type === "song"
-                ? state.songTextTransform !== "none"
-                  ? (state.songTextTransform as any)
-                  : undefined
-                : state.bibleTextTransform !== "none"
-                  ? (state.bibleTextTransform as any)
-                  : undefined,
-            fontWeight:
-              state.type === "song"
-                ? state.songFontWeight
-                : state.bibleFontWeight,
-            ...outlineStyle,
-          }}
-        >
-          {state.type === "song" && state.enableKineticTypography ? (
-            <AnimatedLyric
-              text={state.text}
-              isEnabled={true}
-              kineticTempo={state.kineticTempo}
-              animationTemplate={state.animationTemplate}
-              disableIntro={state.animationTemplate === "zoom-in-bottom"}
-              lineColors={state.lineColors}
+              className={`banner-bg-layer banner-bg-${activeBroadcastTheme}`}
+              style={{ opacity: Math.max(0, Math.min(100, activeBannerOpacity)) / 100 }}
+              aria-hidden="true"
             />
-          ) : state.type === "song" && state.lineColors && state.lineColors.length > 0 ? (
-            state.text.split("\n").map((line: string, idx: number) => (
+            <div className="banner-edge-watermark-wrap" aria-hidden="true">
+              <div className="banner-edge-g-mark" />
+            </div>
+          </>
+        )}
+        {isBibleInlineBroadcast ? (
+          <div className="broadcast-inline-row">
+            {showBannerLogo && bannerLogoPos === "left" && (
+              <div className="song-banner-logo-box">
+                <img src={songLogoSrc} alt="Ministry Logo" />
+              </div>
+            )}
+            {state.title && (
               <div
-                key={idx}
+                className="broadcast-inline-ref"
                 style={{
-                  color: state.lineColors![idx] || state.textColor || "#ffffff",
+                  color:
+                    state.refColor && state.refColor.toUpperCase() !== "#FFFFFF"
+                      ? state.refColor
+                      : "#fbbf24",
+                  fontSize: computedRefFontSize,
+                  fontFamily: state.fontFamily,
+                  textTransform:
+                    state.refTextTransform !== "none"
+                      ? (state.refTextTransform as any)
+                      : undefined,
+                  fontWeight: state.refFontWeight || "700",
+                  ...outlineStyle,
                 }}
               >
-                {line || "\u00A0"}
+                {state.title}
               </div>
-            ))
-          ) : (
-            state.text
-          )}
-        </div>
+            )}
+            {lyricTextNode}
+            {showBannerLogo && bannerLogoPos === "right" && (
+              <div className="song-banner-logo-box">
+                <img src={songLogoSrc} alt="Ministry Logo" />
+              </div>
+            )}
+          </div>
+        ) : (
+          <>
+            {state.title &&
+              state.type === "bible" &&
+              state.refPosition === "top" && (
+                <div
+                  className="projected-title"
+                  style={{
+                    width: "100%",
+                    textAlign: state.refAlign as any,
+                    color: state.refColor,
+                    fontSize: computedRefFontSize,
+                    fontFamily: state.fontFamily,
+                    margin: 0,
+                    marginBottom: "0.5cqi",
+                    textTransform:
+                      state.refTextTransform !== "none"
+                        ? (state.refTextTransform as any)
+                        : undefined,
+                    fontWeight: state.refFontWeight,
+                    ...outlineStyle,
+                  }}
+                >
+                  {state.title}
+                </div>
+              )}
 
-        {state.title &&
-          state.type === "bible" &&
-          state.refPosition === "bottom" && (
-            <div
-              className="projected-title"
-              style={{
-                width: "100%",
-                textAlign: state.refAlign as any,
-                color: state.refColor,
-                fontSize: computedRefFontSize,
-                fontFamily: state.fontFamily,
-                margin: 0,
-                marginTop: "0.5cqi",
-                textTransform:
-                  state.refTextTransform !== "none"
-                    ? (state.refTextTransform as any)
-                    : undefined,
-                fontWeight: state.refFontWeight,
-                ...outlineStyle,
-              }}
-            >
-              {state.title}
-            </div>
-          )}
+            {showBannerLogo ? (
+              <div className="song-banner-inner">
+                {bannerLogoPos === "left" && (
+                  <div className="song-banner-logo-box">
+                    <img src={songLogoSrc} alt="Ministry Logo" />
+                  </div>
+                )}
+                {bannerLogoPos === "right" && state.horizontalAlign === "center" && (
+                  <div className="song-banner-logo-spacer" />
+                )}
+                {lyricTextNode}
+                {bannerLogoPos === "left" && state.horizontalAlign === "center" && (
+                  <div className="song-banner-logo-spacer" />
+                )}
+                {bannerLogoPos === "right" && (
+                  <div className="song-banner-logo-box">
+                    <img src={songLogoSrc} alt="Ministry Logo" />
+                  </div>
+                )}
+              </div>
+            ) : (
+              lyricTextNode
+            )}
+
+            {state.title &&
+              state.type === "bible" &&
+              state.refPosition === "bottom" && (
+                <div
+                  className="projected-title"
+                  style={{
+                    width: "100%",
+                    textAlign: state.refAlign as any,
+                    color: state.refColor,
+                    fontSize: computedRefFontSize,
+                    fontFamily: state.fontFamily,
+                    margin: 0,
+                    marginTop: "0.5cqi",
+                    textTransform:
+                      state.refTextTransform !== "none"
+                        ? (state.refTextTransform as any)
+                        : undefined,
+                    fontWeight: state.refFontWeight,
+                    ...outlineStyle,
+                  }}
+                >
+                  {state.title}
+                </div>
+              )}
+          </>
+        )}
       </div>
     );
 
@@ -504,6 +784,59 @@ const OutputView = ({ isPreview = false }: { isPreview?: boolean }) => {
           animate="animate"
           exit="exit"
           variants={variants}
+        >
+          {innerBox}
+        </motion.div>
+      );
+    }
+
+    const ltEntryAnim =
+      state.type === "bible"
+        ? state.bibleLtEntryAnimation || "slide-up"
+        : state.songLtEntryAnimation || "slide-up";
+
+    if (!hasAnimation && isLtActiveNow && ltEntryAnim !== "none") {
+      const entryVariants: Record<string, { initial: any; animate: any }> = {
+        "slide-up": {
+          initial: { opacity: 0, y: "4cqi" },
+          animate: {
+            opacity: 1,
+            y: 0,
+            transition: { duration: 0.38, ease: [0.16, 1, 0.3, 1] },
+          },
+        },
+        "wipe-left": {
+          initial: { opacity: 0, x: "-4cqi", clipPath: "inset(0 100% 0 0)" },
+          animate: {
+            opacity: 1,
+            x: 0,
+            clipPath: "inset(0 0% 0 0)",
+            transition: { duration: 0.44, ease: [0.16, 1, 0.3, 1] },
+          },
+        },
+        "zoom-pop": {
+          initial: { opacity: 0, scale: 0.94, y: "1.5cqi" },
+          animate: {
+            opacity: 1,
+            scale: 1,
+            y: 0,
+            transition: { duration: 0.32, ease: [0.16, 1, 0.3, 1] },
+          },
+        },
+        fade: {
+          initial: { opacity: 0 },
+          animate: { opacity: 1, transition: { duration: 0.3 } },
+        },
+      };
+      const chosenEntry = entryVariants[ltEntryAnim] || entryVariants["slide-up"];
+
+      return (
+        <motion.div
+          key={`lt-entry-${ltSessionIdRef.current}`}
+          className={`projected-content layout-${state.layout} valign-${state.verticalAlign} halign-${state.horizontalAlign} ${themeClass}`}
+          style={{ ...contentStyle, willChange: "transform, opacity" }}
+          initial={chosenEntry.initial}
+          animate={chosenEntry.animate}
         >
           {innerBox}
         </motion.div>

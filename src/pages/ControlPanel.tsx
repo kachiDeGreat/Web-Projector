@@ -35,7 +35,7 @@ import {
 } from "lucide-react";
 import "../styles/panel.css";
 import { bibleService, BibleVersion, Verse } from "../services/bibleService";
-import { useLive, SongSettings } from "../store/LiveContext";
+import { useLive, SongSettings, SongLowerThirdTheme, BibleBannerPalette, LtEntryAnimation } from "../store/LiveContext";
 import { AnimatedLyric } from "../components/AnimatedLyric";
 import OutputView from "./OutputView";
 import {
@@ -315,6 +315,7 @@ export default function ControlPanel() {
     "display" | "typography" | "backup"
   >("display");
   const [isThemesModalOpen, setIsThemesModalOpen] = useState(false);
+  const [isSongBannerModalOpen, setIsSongBannerModalOpen] = useState(false);
   const [showExportModal, setShowExportModal] = useState(false);
   const [exportModalTab, setExportModalTab] = useState<"songs" | "settings">(
     "songs",
@@ -617,6 +618,15 @@ export default function ControlPanel() {
       "songFontSize",
       "songFontWeight",
       "songTextTransform",
+      "songLowerThirdTheme",
+      "songLogoEnabled",
+      "songLogoPosition",
+      "songLogoUrl",
+      "songBannerWidth",
+      "songBannerOpacity",
+      "songBannerBottomOffset",
+      "songFontFamily",
+      "songLtEntryAnimation",
     ];
 
     const animUpdates: Partial<SongSettings> = {};
@@ -2060,6 +2070,10 @@ export default function ControlPanel() {
           setIsThemesModalOpen(false);
           return;
         }
+        if (isSongBannerModalOpen) {
+          setIsSongBannerModalOpen(false);
+          return;
+        }
         if (showExportModal) {
           setShowExportModal(false);
           return;
@@ -2307,20 +2321,24 @@ export default function ControlPanel() {
           </div>
         </div>
       )}
-      {/* Themes Modal */}
+      {/* Themes Modal (Bible Lower Third) */}
       {isThemesModalOpen && (
         <div
           className="modal-overlay"
+          style={{ justifyContent: "center", alignItems: "center", padding: "1.5rem" }}
           onClick={() => setIsThemesModalOpen(false)}
         >
           <div
             className="modal-content"
             style={{
-              width: "600px",
-              padding: "20px",
+              width: "640px",
+              maxHeight: "90vh",
+              overflowY: "auto",
+              padding: "22px",
               background: "rgba(10, 15, 25, 0.98)",
-              border: "1px solid rgba(255,255,255,0.15)",
-              borderRadius: "12px",
+              border: "1px solid rgba(245, 158, 11, 0.28)",
+              borderRadius: "14px",
+              boxShadow: "0 25px 50px -12px rgba(0, 0, 0, 0.88)",
             }}
             onClick={(e) => e.stopPropagation()}
           >
@@ -2328,19 +2346,18 @@ export default function ControlPanel() {
               style={{
                 display: "flex",
                 justifyContent: "space-between",
-                marginBottom: "20px",
+                marginBottom: "16px",
                 alignItems: "center",
               }}
             >
-              <h2
-                style={{
-                  margin: 0,
-                  fontSize: "1.2rem",
-                  color: "var(--text-primary)",
-                }}
-              >
-                Select Theme
-              </h2>
+              <div>
+                <h2 style={{ margin: 0, fontSize: "1.2rem", color: "var(--text-primary)" }}>
+                  Bible Lower-Third Themes &amp; Entry Animation
+                </h2>
+                <p style={{ margin: "4px 0 0 0", fontSize: "0.76rem", color: "var(--text-muted)" }}>
+                  Style Bible lower-thirds with broadcast logo palettes &amp; entry-only animation
+                </p>
+              </div>
               <button
                 className="icon-btn"
                 onClick={() => setIsThemesModalOpen(false)}
@@ -2348,15 +2365,96 @@ export default function ControlPanel() {
                 <X size={20} />
               </button>
             </div>
+
+            {/* Broadcast Background Palette */}
+            <div style={{ fontSize: "0.74rem", textTransform: "uppercase", letterSpacing: "0.06em", color: "var(--text-muted)", fontWeight: 700, marginBottom: "8px" }}>
+              Background Color Theme (Logo &amp; Broadcast Palettes)
+            </div>
             <div
               style={{
                 display: "grid",
                 gridTemplateColumns: "1fr 1fr",
-                gap: "16px",
+                gap: "10px",
+                marginBottom: "16px",
               }}
             >
               {[
-                { id: "none", name: "Standard (No Theme)" },
+                {
+                  id: "grace-gold" as BibleBannerPalette,
+                  name: "Grace Consulate Gold",
+                  swatch: "linear-gradient(90deg, #070709, #201608, #f59e0b, #2b0912)",
+                },
+                {
+                  id: "experience-crimson" as BibleBannerPalette,
+                  name: "Experience Crimson",
+                  swatch: "linear-gradient(90deg, #1b0515, #7f1239, #e11d48, #260717)",
+                },
+                {
+                  id: "royal-midnight" as BibleBannerPalette,
+                  name: "Royal Midnight",
+                  swatch: "linear-gradient(90deg, #050a18, #1e3a8a, #38bdf8, #070e20)",
+                },
+                {
+                  id: "emerald-broadcast" as BibleBannerPalette,
+                  name: "Emerald Broadcast",
+                  swatch: "linear-gradient(90deg, #03120e, #047857, #34d399, #020e0b)",
+                },
+                {
+                  id: "obsidian-glass" as BibleBannerPalette,
+                  name: "Obsidian Glass",
+                  swatch: "linear-gradient(90deg, #09090b, #27272a, #e4e4e7, #09090b)",
+                },
+                {
+                  id: "default" as BibleBannerPalette,
+                  name: "Classic Black & White",
+                  swatch: "linear-gradient(90deg, rgba(0,0,0,0.85), rgba(40,40,40,0.85), #ffffff)",
+                },
+              ].map((pal) => {
+                const isSelected = (bibleSettings.bibleBannerPalette || "grace-gold") === pal.id;
+                return (
+                  <button
+                    key={pal.id}
+                    type="button"
+                    style={{
+                      background: isSelected ? "rgba(245, 158, 11, 0.15)" : "rgba(255,255,255,0.04)",
+                      border: `1px solid ${isSelected ? "#f59e0b" : "rgba(255,255,255,0.1)"}`,
+                      borderRadius: "8px",
+                      padding: "9px 11px",
+                      cursor: "pointer",
+                      textAlign: "left",
+                      display: "flex",
+                      flexDirection: "column",
+                      gap: "5px",
+                    }}
+                    onClick={() =>
+                      updateBibleSettings({
+                        bibleBannerPalette: pal.id,
+                        enableLowerThirdBg: true,
+                      })
+                    }
+                  >
+                    <div style={{ width: "100%", height: "7px", borderRadius: "4px", background: pal.swatch }} />
+                    <span style={{ fontSize: "0.82rem", color: "white", fontWeight: 700 }}>{pal.name}</span>
+                  </button>
+                );
+              })}
+            </div>
+
+            {/* Pill / Layout Style */}
+            <div style={{ fontSize: "0.74rem", textTransform: "uppercase", letterSpacing: "0.06em", color: "var(--text-muted)", fontWeight: 700, marginBottom: "8px" }}>
+              Reference Header &amp; Box Layout
+            </div>
+            <div
+              style={{
+                display: "grid",
+                gridTemplateColumns: "1fr 1fr",
+                gap: "10px",
+                marginBottom: "16px",
+              }}
+            >
+              {[
+                { id: "broadcast-inline", name: "Broadcast Inline (Ref Left + Logo Right)" },
+                { id: "none", name: "Standard (No Pill)" },
                 { id: "torn-edge", name: "Torn Edge" },
                 { id: "theme-1", name: "Theme 1 (Left Pill)" },
                 { id: "theme-2", name: "Theme 2 (Centered Pill)" },
@@ -2373,33 +2471,482 @@ export default function ControlPanel() {
                         : "rgba(255,255,255,0.05)",
                     border: `1px solid ${bibleSettings.bibleLowerThirdStyle === theme.id ? "var(--primary)" : "rgba(255,255,255,0.1)"}`,
                     borderRadius: "8px",
-                    padding: "16px",
+                    padding: "10px 12px",
                     cursor: "pointer",
                     textAlign: "center",
-                    display: "flex",
-                    flexDirection: "column",
-                    alignItems: "center",
-                    gap: "12px",
                     transition: "all 0.2s",
+                    gridColumn: theme.id === "broadcast-inline" ? "1 / -1" : undefined,
                   }}
                   onClick={() => {
                     updateBibleSettings({
                       bibleLowerThirdStyle: theme.id as any,
+                      ...(theme.id === "broadcast-inline"
+                        ? {
+                            bibleLogoEnabled: true,
+                            bibleLogoPosition: "right",
+                            lowerThirdWidth: 100,
+                            enableLowerThirdBg: true,
+                          }
+                        : {}),
                     });
-                    setIsThemesModalOpen(false);
                   }}
                 >
-                  <span
-                    style={{
-                      fontSize: "0.9rem",
-                      color: "white",
-                      fontWeight: "bold",
-                    }}
-                  >
+                  <span style={{ fontSize: "0.84rem", color: "white", fontWeight: "bold" }}>
                     {theme.name}
                   </span>
                 </div>
               ))}
+            </div>
+
+            {/* Logo & Entry-Only Animation */}
+            <div
+              style={{
+                background: "rgba(255,255,255,0.03)",
+                border: "1px solid rgba(255,255,255,0.08)",
+                borderRadius: "10px",
+                padding: "12px",
+                display: "grid",
+                gridTemplateColumns: "1fr 1fr",
+                gap: "12px",
+              }}
+            >
+              <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gridColumn: "1 / -1" }}>
+                <label style={{ display: "flex", alignItems: "center", gap: "8px", color: "white", cursor: "pointer", fontSize: "0.84rem", fontWeight: 600 }}>
+                  <input
+                    type="checkbox"
+                    checked={bibleSettings.bibleLogoEnabled ?? true}
+                    onChange={(e) =>
+                      updateBibleSettings({ bibleLogoEnabled: e.target.checked })
+                    }
+                  />
+                  Show Circle Logo on Bible LT
+                </label>
+                <div style={{ display: "flex", alignItems: "center", gap: "6px" }}>
+                  {(["left", "right"] as const).map((pos) => (
+                    <button
+                      key={pos}
+                      type="button"
+                      className={`seg-btn ${(bibleSettings.bibleLogoPosition || "right") === pos ? "active" : ""}`}
+                      style={{ padding: "3px 10px", fontSize: "0.74rem", textTransform: "capitalize" }}
+                      onClick={() => updateBibleSettings({ bibleLogoPosition: pos })}
+                    >
+                      {pos}
+                    </button>
+                  ))}
+                </div>
+              </div>
+
+              <div style={{ gridColumn: "1 / -1" }}>
+                <div style={{ fontSize: "0.75rem", color: "var(--text-secondary)", marginBottom: "4px" }}>
+                  Lower-Third Entry Animation (Animates on Entry Only)
+                </div>
+                <select
+                  className="input"
+                  value={bibleSettings.bibleLtEntryAnimation || "slide-up"}
+                  onChange={(e) =>
+                    updateBibleSettings({ bibleLtEntryAnimation: e.target.value as LtEntryAnimation })
+                  }
+                >
+                  <option value="slide-up">Slide Up Broadcast (Entry Only)</option>
+                  <option value="wipe-left">Broadcast Wipe Reveal (Entry Only)</option>
+                  <option value="zoom-pop">Scale Pop In (Entry Only)</option>
+                  <option value="fade">Smooth Fade In (Entry Only)</option>
+                  <option value="none">None (Instant)</option>
+                </select>
+              </div>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* Lyrics-Only Broadcast Banner Studio Modal */}
+      {isSongBannerModalOpen && (
+        <div
+          className="modal-overlay"
+          style={{ justifyContent: "center", alignItems: "center", padding: "1.5rem" }}
+          onClick={() => setIsSongBannerModalOpen(false)}
+        >
+          <div
+            className="modal-content"
+            style={{
+              maxHeight: "90vh",
+              overflowY: "auto",
+              background: "rgba(10, 14, 22, 0.98)",
+              boxShadow: "0 25px 50px -12px rgba(0, 0, 0, 0.88)",
+              border: "1px solid rgba(245, 158, 11, 0.28)",
+              width: "660px",
+              padding: "24px",
+              borderRadius: "14px",
+            }}
+            onClick={(e) => e.stopPropagation()}
+          >
+            <div className="modal-header" style={{ marginBottom: "16px", display: "flex", justifyContent: "space-between", alignItems: "center" }}>
+              <div>
+                <h2 style={{ fontSize: "1.2rem", fontWeight: 700, margin: 0, color: "white", display: "flex", alignItems: "center", gap: "8px" }}>
+                  <Palette size={18} style={{ color: "#f59e0b" }} />
+                  Lyrics Lower-Third Broadcast Banner
+                </h2>
+                <p style={{ margin: "4px 0 0 0", fontSize: "0.78rem", color: "var(--text-muted)" }}>
+                  Applies exclusively to Song Lyrics (never affects Bible projection)
+                </p>
+              </div>
+              <button
+                className="icon-btn"
+                onClick={() => setIsSongBannerModalOpen(false)}
+              >
+                <X size={20} />
+              </button>
+            </div>
+
+            {/* Live Mini Preview */}
+            {(() => {
+              const previewTheme = defaultSongSettings.songLowerThirdTheme || "none";
+              const showLogo = defaultSongSettings.songLogoEnabled ?? true;
+              const logoPos = defaultSongSettings.songLogoPosition || "left";
+              const logoSrc = defaultSongSettings.songLogoUrl || "/logos/grace-consulate.jpg";
+              const previewBgMap: Record<string, { bg: string; top: string; bottom: string; logoBorder: string }> = {
+                "grace-gold": {
+                  bg: "linear-gradient(90deg, #070709 0%, #15110a 28%, #201608 55%, #28130a 78%, #2b0912 92%, #0b090c 100%)",
+                  top: "rgba(245, 158, 11, 0.88)",
+                  bottom: "rgba(217, 119, 6, 0.55)",
+                  logoBorder: "rgba(251, 191, 36, 0.85)",
+                },
+                "experience-crimson": {
+                  bg: "linear-gradient(90deg, #1b0515 0%, #450b2b 26%, #7f1239 58%, #9f1239 82%, #260717 100%)",
+                  top: "rgba(244, 63, 94, 0.8)",
+                  bottom: "rgba(190, 18, 60, 0.55)",
+                  logoBorder: "rgba(251, 113, 133, 0.75)",
+                },
+                "royal-midnight": {
+                  bg: "linear-gradient(90deg, #050a18 0%, #0f172a 28%, #1e3a8a 64%, #1d4ed8 84%, #070e20 100%)",
+                  top: "rgba(56, 189, 248, 0.8)",
+                  bottom: "rgba(245, 158, 11, 0.45)",
+                  logoBorder: "rgba(56, 189, 248, 0.75)",
+                },
+                "emerald-broadcast": {
+                  bg: "linear-gradient(90deg, #03120e 0%, #064e3b 32%, #047857 68%, #065f46 88%, #020e0b 100%)",
+                  top: "rgba(52, 211, 153, 0.8)",
+                  bottom: "rgba(245, 158, 11, 0.45)",
+                  logoBorder: "rgba(52, 211, 153, 0.75)",
+                },
+                "obsidian-glass": {
+                  bg: "linear-gradient(90deg, #09090b 0%, #18181b 32%, #27272a 66%, #18181b 90%, #09090b 100%)",
+                  top: "rgba(255, 255, 255, 0.48)",
+                  bottom: "rgba(255, 255, 255, 0.22)",
+                  logoBorder: "rgba(255, 255, 255, 0.45)",
+                },
+              };
+              const activePalette = previewBgMap[previewTheme];
+              return (
+                <div
+                  style={{
+                    background: "radial-gradient(circle at 50% 35%, #1e293b 0%, #090d16 100%)",
+                    borderRadius: "10px",
+                    padding: `28px 12px ${Math.max(6, Math.round((defaultSongSettings.songBannerBottomOffset ?? 1.5) * 1.6))}px`,
+                    marginBottom: "18px",
+                    border: "1px solid rgba(255,255,255,0.08)",
+                    position: "relative",
+                    overflow: "hidden",
+                  }}
+                >
+                  <span style={{ position: "absolute", top: "7px", left: "12px", fontSize: "0.68rem", textTransform: "uppercase", letterSpacing: "0.08em", color: "rgba(255,255,255,0.45)" }}>
+                    Broadcast Preview {defaultSongSettings.enableKineticTypography ? "(Hidden during Kinetic Animation)" : defaultSongSettings.layout !== "LT" ? "(Will switch Lyrics to Lower Third)" : "(Lower Third Active)"}
+                  </span>
+                  <div
+                    style={{
+                      width: `${defaultSongSettings.songBannerWidth ?? 100}%`,
+                      margin: "0 auto",
+                      background: activePalette ? activePalette.bg : "transparent",
+                      border: activePalette ? "none" : "1px dashed rgba(255,255,255,0.18)",
+                      borderRadius: "0px",
+                      padding: "8px 14px",
+                      opacity: activePalette ? (defaultSongSettings.songBannerOpacity ?? 94) / 100 : 1,
+                      display: "flex",
+                      alignItems: "center",
+                      gap: "12px",
+                    }}
+                  >
+                    {activePalette && showLogo && logoPos === "left" && (
+                      <div style={{ width: "44px", height: "44px", borderRadius: "50%", overflow: "hidden", flexShrink: 0, background: "#050507", boxShadow: "0 2px 8px rgba(0,0,0,0.6)" }}>
+                        <img src={logoSrc} alt="Logo Preview" style={{ width: "100%", height: "100%", objectFit: "cover" }} />
+                      </div>
+                    )}
+                    {activePalette && showLogo && logoPos === "right" && (
+                      <div style={{ width: "44px", flexShrink: 0 }} />
+                    )}
+                    <div style={{ flex: 1, textAlign: "center", color: "white", fontFamily: defaultSongSettings.songFontFamily || globalSettings.fontFamily, fontWeight: 900, fontSize: "0.88rem", lineHeight: 1.22, letterSpacing: "0.02em", textTransform: "uppercase", textShadow: "0 2px 4px rgba(0,0,0,0.85)" }}>
+                      <div>OH MY GOD OH</div>
+                      <div>YOU DO THIS ONE OH</div>
+                    </div>
+                    {activePalette && showLogo && logoPos === "left" && (
+                      <div style={{ width: "44px", flexShrink: 0 }} />
+                    )}
+                    {activePalette && showLogo && logoPos === "right" && (
+                      <div style={{ width: "44px", height: "44px", borderRadius: "50%", overflow: "hidden", flexShrink: 0, background: "#050507", boxShadow: "0 2px 8px rgba(0,0,0,0.6)" }}>
+                        <img src={logoSrc} alt="Logo Preview" style={{ width: "100%", height: "100%", objectFit: "cover" }} />
+                      </div>
+                    )}
+                  </div>
+                </div>
+              );
+            })()}
+
+            {/* Theme Grid */}
+            <div style={{ fontSize: "0.75rem", textTransform: "uppercase", letterSpacing: "0.06em", color: "var(--text-muted)", fontWeight: 700, marginBottom: "8px" }}>
+              Select Banner Theme
+            </div>
+            <div
+              style={{
+                display: "grid",
+                gridTemplateColumns: "1fr 1fr",
+                gap: "10px",
+                marginBottom: "18px",
+              }}
+            >
+              {[
+                {
+                  id: "grace-gold" as SongLowerThirdTheme,
+                  name: "Grace Consulate Gold",
+                  desc: "Logo Palette: Obsidian, Gold & Crimson",
+                  swatch: "linear-gradient(90deg, #070709, #201608, #f59e0b, #2b0912)",
+                },
+                {
+                  id: "experience-crimson" as SongLowerThirdTheme,
+                  name: "Experience Crimson",
+                  desc: "Deep Plum & Crimson Broadcast Bar",
+                  swatch: "linear-gradient(90deg, #1b0515, #7f1239, #e11d48, #260717)",
+                },
+                {
+                  id: "royal-midnight" as SongLowerThirdTheme,
+                  name: "Royal Midnight",
+                  desc: "Midnight Navy, Royal Blue & Sky Accent",
+                  swatch: "linear-gradient(90deg, #050a18, #1e3a8a, #38bdf8, #070e20)",
+                },
+                {
+                  id: "emerald-broadcast" as SongLowerThirdTheme,
+                  name: "Emerald Broadcast",
+                  desc: "Deep Forest Emerald & Gold Trim",
+                  swatch: "linear-gradient(90deg, #03120e, #047857, #34d399, #020e0b)",
+                },
+                {
+                  id: "obsidian-glass" as SongLowerThirdTheme,
+                  name: "Obsidian Glass",
+                  desc: "Sleek Dark Slate & Crisp Silver Trim",
+                  swatch: "linear-gradient(90deg, #09090b, #27272a, #e4e4e7, #09090b)",
+                },
+                {
+                  id: "none" as SongLowerThirdTheme,
+                  name: "None (Transparent)",
+                  desc: "Classic floating lyrics with no banner",
+                  swatch: "linear-gradient(90deg, rgba(255,255,255,0.08), rgba(255,255,255,0.04))",
+                },
+              ].map((theme) => {
+                const isSelected = (defaultSongSettings.songLowerThirdTheme || "none") === theme.id;
+                return (
+                  <button
+                    key={theme.id}
+                    type="button"
+                    style={{
+                      background: isSelected ? "rgba(245, 158, 11, 0.14)" : "rgba(255,255,255,0.04)",
+                      border: `1px solid ${isSelected ? "#f59e0b" : "rgba(255,255,255,0.1)"}`,
+                      borderRadius: "9px",
+                      padding: "10px 12px",
+                      cursor: "pointer",
+                      textAlign: "left",
+                      display: "flex",
+                      flexDirection: "column",
+                      gap: "6px",
+                      transition: "all 0.15s",
+                    }}
+                    onClick={() => {
+                      updateActiveSongSettings({
+                        songLowerThirdTheme: theme.id,
+                        ...(theme.id !== "none" ? { layout: "LT", verticalAlign: "bottom" } : {}),
+                      });
+                    }}
+                  >
+                    <div style={{ width: "100%", height: "8px", borderRadius: "4px", background: theme.swatch }} />
+                    <div style={{ fontSize: "0.86rem", color: "white", fontWeight: 700 }}>{theme.name}</div>
+                    <div style={{ fontSize: "0.72rem", color: "var(--text-muted)" }}>{theme.desc}</div>
+                  </button>
+                );
+              })}
+            </div>
+
+            {/* Logo Badge & Dimensions Controls */}
+            <div
+              style={{
+                background: "rgba(255,255,255,0.03)",
+                border: "1px solid rgba(255,255,255,0.08)",
+                borderRadius: "10px",
+                padding: "14px",
+                display: "grid",
+                gridTemplateColumns: "1fr 1fr",
+                gap: "14px",
+              }}
+            >
+              <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gridColumn: "1 / -1" }}>
+                <label style={{ display: "flex", alignItems: "center", gap: "8px", color: "white", cursor: "pointer", fontSize: "0.86rem", fontWeight: 600 }}>
+                  <input
+                    type="checkbox"
+                    checked={defaultSongSettings.songLogoEnabled ?? true}
+                    onChange={(e) =>
+                      updateActiveSongSettings({ songLogoEnabled: e.target.checked })
+                    }
+                  />
+                  Show Logo Box on Banner
+                </label>
+
+                <div style={{ display: "flex", alignItems: "center", gap: "6px" }}>
+                  <span style={{ fontSize: "0.75rem", color: "var(--text-muted)" }}>Position:</span>
+                  {(["left", "right"] as const).map((pos) => (
+                    <button
+                      key={pos}
+                      type="button"
+                      className={`seg-btn ${(defaultSongSettings.songLogoPosition || "left") === pos ? "active" : ""}`}
+                      style={{ padding: "4px 12px", fontSize: "0.76rem", textTransform: "capitalize" }}
+                      onClick={() => updateActiveSongSettings({ songLogoPosition: pos })}
+                    >
+                      {pos}
+                    </button>
+                  ))}
+                </div>
+              </div>
+
+              <div style={{ gridColumn: "1 / -1", display: "flex", alignItems: "center", gap: "10px", flexWrap: "wrap" }}>
+                <label
+                  className="btn btn-secondary"
+                  style={{ padding: "5px 12px", fontSize: "0.76rem", cursor: "pointer", display: "inline-flex", alignItems: "center", gap: "6px" }}
+                >
+                  Upload Custom Logo
+                  <input
+                    type="file"
+                    accept="image/*"
+                    style={{ display: "none" }}
+                    onChange={(e) => {
+                      const file = e.target.files?.[0];
+                      if (!file) return;
+                      const reader = new FileReader();
+                      reader.onload = () => {
+                        if (typeof reader.result === "string") {
+                          updateActiveSongSettings({ songLogoUrl: reader.result, songLogoEnabled: true });
+                        }
+                      };
+                      reader.readAsDataURL(file);
+                    }}
+                  />
+                </label>
+                <button
+                  type="button"
+                  className="btn btn-secondary"
+                  style={{ padding: "5px 12px", fontSize: "0.76rem" }}
+                  onClick={() =>
+                    updateActiveSongSettings({
+                      songLogoUrl: "/logos/grace-consulate.jpg",
+                      songLogoEnabled: true,
+                    })
+                  }
+                >
+                  Use Grace Consulate Logo
+                </button>
+              </div>
+
+              <div>
+                <div style={{ display: "flex", justifyContent: "space-between", fontSize: "0.75rem", color: "var(--text-secondary)", marginBottom: "4px" }}>
+                  <span>Banner Width</span>
+                  <span>{defaultSongSettings.songBannerWidth ?? 100}%</span>
+                </div>
+                <input
+                  type="range"
+                  min={60}
+                  max={100}
+                  step={2}
+                  style={{ width: "100%" }}
+                  value={defaultSongSettings.songBannerWidth ?? 100}
+                  onChange={(e) =>
+                    updateActiveSongSettings({ songBannerWidth: Number(e.target.value) })
+                  }
+                />
+              </div>
+
+              <div>
+                <div style={{ display: "flex", justifyContent: "space-between", fontSize: "0.75rem", color: "var(--text-secondary)", marginBottom: "4px" }}>
+                  <span>Banner Opacity</span>
+                  <span>{defaultSongSettings.songBannerOpacity ?? 94}%</span>
+                </div>
+                <input
+                  type="range"
+                  min={40}
+                  max={100}
+                  step={2}
+                  style={{ width: "100%" }}
+                  value={defaultSongSettings.songBannerOpacity ?? 94}
+                  onChange={(e) =>
+                    updateActiveSongSettings({ songBannerOpacity: Number(e.target.value) })
+                  }
+                />
+              </div>
+
+              <div style={{ gridColumn: "1 / -1" }}>
+                <div style={{ display: "flex", justifyContent: "space-between", fontSize: "0.75rem", color: "var(--text-secondary)", marginBottom: "4px" }}>
+                  <span>Lyrics Broadcast Font (Google Fonts)</span>
+                </div>
+                <select
+                  className="input"
+                  value={defaultSongSettings.songFontFamily || ""}
+                  onChange={(e) =>
+                    updateActiveSongSettings({ songFontFamily: e.target.value })
+                  }
+                >
+                  <option value="">Use Global Font ({globalSettings.fontFamily})</option>
+                  <option value="'Montserrat', sans-serif">Montserrat (Bold Broadcast)</option>
+                  <option value="'Archivo Black', sans-serif">Archivo Black (Ultra Heavy)</option>
+                  <option value="'Anton', sans-serif">Anton (Impact Condensed)</option>
+                  <option value="'Bebas Neue', sans-serif">Bebas Neue (Tall Stage)</option>
+                  <option value="'Oswald', sans-serif">Oswald (Bold Condensed)</option>
+                  <option value="'Poppins', sans-serif">Poppins (Geometric Bold)</option>
+                  <option value="'Rubik', sans-serif">Rubik (Modern Thick)</option>
+                  <option value="'Outfit', sans-serif">Outfit (Clean Bold)</option>
+                  <option value="'Inter', sans-serif">Inter (Sans Serif)</option>
+                </select>
+              </div>
+
+              <div style={{ gridColumn: "1 / -1" }}>
+                <div style={{ display: "flex", justifyContent: "space-between", fontSize: "0.75rem", color: "var(--text-secondary)", marginBottom: "4px" }}>
+                  <span>Lower-Third Entry Animation (Animates on Entry Only)</span>
+                </div>
+                <select
+                  className="input"
+                  value={defaultSongSettings.songLtEntryAnimation || "slide-up"}
+                  onChange={(e) =>
+                    updateActiveSongSettings({ songLtEntryAnimation: e.target.value as LtEntryAnimation })
+                  }
+                >
+                  <option value="slide-up">Slide Up Broadcast (Entry Only)</option>
+                  <option value="wipe-left">Broadcast Wipe Reveal (Entry Only)</option>
+                  <option value="zoom-pop">Scale Pop In (Entry Only)</option>
+                  <option value="fade">Smooth Fade In (Entry Only)</option>
+                  <option value="none">None (Instant)</option>
+                </select>
+              </div>
+
+              <div style={{ gridColumn: "1 / -1" }}>
+                <div style={{ display: "flex", justifyContent: "space-between", fontSize: "0.75rem", color: "var(--text-secondary)", marginBottom: "4px" }}>
+                  <span>Vertical Position (Move Higher / Lower)</span>
+                  <span>{defaultSongSettings.songBannerBottomOffset ?? 1.5} cqi from bottom</span>
+                </div>
+                <input
+                  type="range"
+                  min={0}
+                  max={25}
+                  step={0.5}
+                  style={{ width: "100%" }}
+                  value={defaultSongSettings.songBannerBottomOffset ?? 1.5}
+                  onChange={(e) =>
+                    updateActiveSongSettings({ songBannerBottomOffset: Number(e.target.value) })
+                  }
+                />
+              </div>
             </div>
           </div>
         </div>
@@ -2864,135 +3411,324 @@ export default function ControlPanel() {
                     </div>
                   </div>
 
-                  {/* Lower Third Styling & Options */}
+                  {/* Unified Lower Third (LT) Broadcast Theme & Configuration */}
                   <div>
                     <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: "12px" }}>
-                      <h4
-                        style={{
-                          color: "var(--primary)",
-                          fontSize: "0.85rem",
-                          textTransform: "uppercase",
-                          letterSpacing: "0.05em",
-                          margin: 0,
-                        }}
-                      >
-                        Lower Third (LT) Configuration
-                      </h4>
-                      <button
-                        className="btn btn-secondary"
-                        style={{ padding: "4px 12px", fontSize: "0.8rem", borderRadius: "6px" }}
-                        onClick={() => setIsThemesModalOpen(true)}
-                      >
-                        Browse LT Themes...
-                      </button>
+                      <div>
+                        <h4
+                          style={{
+                            color: "var(--primary)",
+                            fontSize: "0.85rem",
+                            textTransform: "uppercase",
+                            letterSpacing: "0.05em",
+                            margin: 0,
+                          }}
+                        >
+                          Lower-Third Broadcast Theme (Bible &amp; Lyrics)
+                        </h4>
+                        <p style={{ margin: "3px 0 0 0", fontSize: "0.74rem", color: "var(--text-muted)" }}>
+                          Applies to both Bible &amp; Song Lyrics Lower Thirds. Only Kinetic Animation overrides it.
+                        </p>
+                      </div>
                     </div>
 
                     <div
                       style={{
                         display: "grid",
                         gridTemplateColumns: "1fr 1fr",
-                        gap: "16px",
+                        gap: "14px",
                         background: "rgba(0,0,0,0.25)",
                         padding: "16px",
-                        borderRadius: "8px",
+                        borderRadius: "10px",
                         border: "1px solid rgba(255,255,255,0.08)",
                       }}
                     >
+                      {/* Theme Cards */}
+                      <div style={{ gridColumn: "1 / -1" }}>
+                        <span className="control-label" style={{ display: "block", marginBottom: "8px" }}>
+                          Broadcast Theme
+                        </span>
+                        <div style={{ display: "grid", gridTemplateColumns: "repeat(3, 1fr)", gap: "8px" }}>
+                          {[
+                            {
+                              id: "grace-gold" as SongLowerThirdTheme,
+                              name: "Grace Gold",
+                              swatch: "linear-gradient(90deg, #070709, #201608, #f59e0b, #2b0912)",
+                            },
+                            {
+                              id: "experience-crimson" as SongLowerThirdTheme,
+                              name: "Crimson",
+                              swatch: "linear-gradient(90deg, #1b0515, #7f1239, #e11d48, #260717)",
+                            },
+                            {
+                              id: "royal-midnight" as SongLowerThirdTheme,
+                              name: "Royal Midnight",
+                              swatch: "linear-gradient(90deg, #050a18, #1e3a8a, #38bdf8, #070e20)",
+                            },
+                            {
+                              id: "emerald-broadcast" as SongLowerThirdTheme,
+                              name: "Emerald",
+                              swatch: "linear-gradient(90deg, #03120e, #047857, #34d399, #020e0b)",
+                            },
+                            {
+                              id: "obsidian-glass" as SongLowerThirdTheme,
+                              name: "Obsidian Glass",
+                              swatch: "linear-gradient(90deg, #09090b, #27272a, #e4e4e7, #09090b)",
+                            },
+                            {
+                              id: "none" as SongLowerThirdTheme,
+                              name: "None / Classic",
+                              swatch: "linear-gradient(90deg, rgba(255,255,255,0.1), rgba(255,255,255,0.04))",
+                            },
+                          ].map((theme) => {
+                            const activeTheme = defaultSongSettings.songLowerThirdTheme || "none";
+                            const isSelected = activeTheme === theme.id;
+                            return (
+                              <button
+                                key={theme.id}
+                                type="button"
+                                style={{
+                                  background: isSelected ? "rgba(245, 158, 11, 0.16)" : "rgba(255,255,255,0.04)",
+                                  border: `1px solid ${isSelected ? "#f59e0b" : "rgba(255,255,255,0.1)"}`,
+                                  borderRadius: "8px",
+                                  padding: "8px 10px",
+                                  cursor: "pointer",
+                                  textAlign: "left",
+                                  display: "flex",
+                                  flexDirection: "column",
+                                  gap: "5px",
+                                }}
+                                onClick={() => {
+                                  const isNone = theme.id === "none";
+                                  updateActiveSongSettings({
+                                    songLowerThirdTheme: theme.id,
+                                  });
+                                  updateBibleSettings({
+                                    bibleBannerPalette: isNone ? "default" : (theme.id as BibleBannerPalette),
+                                    enableLowerThirdBg: true,
+                                    ...(isNone
+                                      ? {}
+                                      : {
+                                          bibleLowerThirdStyle:
+                                            bibleSettings.bibleLowerThirdStyle === "none"
+                                              ? "broadcast-inline"
+                                              : bibleSettings.bibleLowerThirdStyle,
+                                        }),
+                                  });
+                                }}
+                              >
+                                <div style={{ width: "100%", height: "6px", borderRadius: "3px", background: theme.swatch }} />
+                                <span style={{ fontSize: "0.78rem", color: "white", fontWeight: 700 }}>{theme.name}</span>
+                              </button>
+                            );
+                          })}
+                        </div>
+                      </div>
+
+                      {/* Background Opacity (Independent of Text) */}
                       <div className="control-group">
-                        <span className="control-label">Lower Third Width (%)</span>
+                        <div style={{ display: "flex", justifyContent: "space-between", marginBottom: "4px" }}>
+                          <span className="control-label">Banner Opacity</span>
+                          <span style={{ fontSize: "0.8rem", color: "var(--primary)", fontWeight: 700 }}>
+                            {defaultSongSettings.songBannerOpacity ?? 100}%
+                          </span>
+                        </div>
                         <input
-                          type="number"
-                          className="input"
-                          min="30"
+                          type="range"
+                          style={{ width: "100%" }}
+                          min="0"
                           max="100"
                           step="1"
-                          value={bibleSettings.lowerThirdWidth}
-                          onChange={(e) =>
-                            updateBibleSettings({
-                              lowerThirdWidth: Number(e.target.value),
-                            })
-                          }
+                          value={defaultSongSettings.songBannerOpacity ?? 100}
+                          onChange={(e) => {
+                            const val = Number(e.target.value);
+                            updateActiveSongSettings({ songBannerOpacity: val });
+                            updateBibleSettings({ lowerThirdBgOpacity: val });
+                          }}
                         />
                       </div>
 
+                      {/* Vertical Position */}
                       <div className="control-group">
-                        <span className="control-label">Vertical Padding (vw)</span>
+                        <div style={{ display: "flex", justifyContent: "space-between", marginBottom: "4px" }}>
+                          <span className="control-label">Vertical Position</span>
+                          <span style={{ fontSize: "0.8rem", color: "var(--text-secondary)" }}>
+                            {defaultSongSettings.songBannerBottomOffset ?? 1.5} cqi
+                          </span>
+                        </div>
                         <input
-                          type="number"
-                          className="input"
+                          type="range"
+                          style={{ width: "100%" }}
                           min="0"
-                          max="20"
+                          max="25"
                           step="0.5"
-                          value={bibleSettings.lowerThirdPadding ?? 3}
+                          value={defaultSongSettings.songBannerBottomOffset ?? 1.5}
                           onChange={(e) =>
-                            updateBibleSettings({
-                              lowerThirdPadding: Number(e.target.value),
-                            })
+                            updateActiveSongSettings({ songBannerBottomOffset: Number(e.target.value) })
                           }
                         />
                       </div>
 
-                      <div className="control-group" style={{ gridColumn: "1 / -1" }}>
-                        <label
-                          style={{
-                            display: "flex",
-                            alignItems: "center",
-                            gap: "8px",
-                            color: "white",
-                            cursor: "pointer",
+                      {/* Banner Width */}
+                      <div className="control-group">
+                        <div style={{ display: "flex", justifyContent: "space-between", marginBottom: "4px" }}>
+                          <span className="control-label">Banner Width</span>
+                          <span style={{ fontSize: "0.8rem", color: "var(--text-secondary)" }}>
+                            {defaultSongSettings.songBannerWidth ?? 100}%
+                          </span>
+                        </div>
+                        <input
+                          type="range"
+                          style={{ width: "100%" }}
+                          min="60"
+                          max="100"
+                          step="2"
+                          value={defaultSongSettings.songBannerWidth ?? 100}
+                          onChange={(e) => {
+                            const val = Number(e.target.value);
+                            updateActiveSongSettings({ songBannerWidth: val });
+                            updateBibleSettings({ lowerThirdWidth: val });
+                          }}
+                        />
+                      </div>
+
+                      {/* Entry-Only Animation */}
+                      <div className="control-group">
+                        <span className="control-label">Entry Animation (Entry Only)</span>
+                        <select
+                          className="input"
+                          value={defaultSongSettings.songLtEntryAnimation || "slide-up"}
+                          onChange={(e) => {
+                            const val = e.target.value as LtEntryAnimation;
+                            updateActiveSongSettings({ songLtEntryAnimation: val });
+                            updateBibleSettings({ bibleLtEntryAnimation: val });
                           }}
                         >
-                          <input
-                            type="checkbox"
-                            checked={bibleSettings.enableLowerThirdBg}
-                            onChange={(e) =>
-                              updateBibleSettings({
-                                enableLowerThirdBg: e.target.checked,
-                              })
-                            }
-                          />
-                          Enable Lower Third Background Banner
-                        </label>
+                          <option value="slide-up">Slide Up Broadcast</option>
+                          <option value="wipe-left">Broadcast Wipe Reveal</option>
+                          <option value="zoom-pop">Scale Pop In</option>
+                          <option value="fade">Smooth Fade In</option>
+                          <option value="none">None (Instant)</option>
+                        </select>
                       </div>
 
-                      {bibleSettings.enableLowerThirdBg && (
-                        <>
-                          <div className="control-group">
-                            <span className="control-label">Banner Color</span>
-                            <input
-                              type="color"
-                              className="input"
-                              style={{ padding: "0", height: "40px" }}
-                              value={bibleSettings.lowerThirdBgColor || "#000000"}
-                              onChange={(e) =>
-                                updateBibleSettings({ lowerThirdBgColor: e.target.value })
-                              }
-                            />
-                          </div>
+                      {/* Bible LT Layout Style */}
+                      <div className="control-group">
+                        <span className="control-label">Bible LT Layout</span>
+                        <select
+                          className="input"
+                          value={bibleSettings.bibleLowerThirdStyle}
+                          onChange={(e) =>
+                            updateBibleSettings({
+                              bibleLowerThirdStyle: e.target.value as any,
+                            })
+                          }
+                        >
+                          <option value="broadcast-inline">Broadcast Inline (Ref Left + Logo Right)</option>
+                          <option value="none">Standard (No Pill)</option>
+                          <option value="theme-1">Left Pill</option>
+                          <option value="theme-2">Centered Pill</option>
+                          <option value="theme-3">Left Edge Pill</option>
+                          <option value="theme-4">Full Width</option>
+                          <option value="torn-edge">Torn Edge</option>
+                          <option value="theme-5">Transparent</option>
+                        </select>
+                      </div>
 
-                          <div className="control-group">
-                            <div style={{ display: "flex", justifyContent: "space-between", marginBottom: "4px" }}>
-                              <span className="control-label">Banner Opacity</span>
-                              <span style={{ fontSize: "0.8rem", color: "var(--text-secondary)" }}>
-                                {bibleSettings.lowerThirdBgOpacity ?? 50}%
-                              </span>
-                            </div>
+                      {/* Lyrics Broadcast Font */}
+                      <div className="control-group">
+                        <span className="control-label">Lyrics Font (Google Fonts)</span>
+                        <select
+                          className="input"
+                          value={defaultSongSettings.songFontFamily || ""}
+                          onChange={(e) =>
+                            updateActiveSongSettings({ songFontFamily: e.target.value })
+                          }
+                        >
+                          <option value="">Use Global Font ({globalSettings.fontFamily})</option>
+                          <option value="'Montserrat', sans-serif">Montserrat (Bold Broadcast)</option>
+                          <option value="'Archivo Black', sans-serif">Archivo Black (Ultra Heavy)</option>
+                          <option value="'Anton', sans-serif">Anton (Impact Condensed)</option>
+                          <option value="'Bebas Neue', sans-serif">Bebas Neue (Tall Stage)</option>
+                          <option value="'Oswald', sans-serif">Oswald (Bold Condensed)</option>
+                          <option value="'Poppins', sans-serif">Poppins (Geometric Bold)</option>
+                          <option value="'Rubik', sans-serif">Rubik (Modern Thick)</option>
+                          <option value="'Outfit', sans-serif">Outfit (Clean Bold)</option>
+                          <option value="'Inter', sans-serif">Inter (Sans Serif)</option>
+                        </select>
+                      </div>
+
+                      {/* Circle Logo Controls */}
+                      <div style={{ gridColumn: "1 / -1", borderTop: "1px solid rgba(255,255,255,0.08)", paddingTop: "12px", display: "flex", flexDirection: "column", gap: "10px" }}>
+                        <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", flexWrap: "wrap", gap: "10px" }}>
+                          <label style={{ display: "flex", alignItems: "center", gap: "8px", color: "white", cursor: "pointer", fontSize: "0.84rem", fontWeight: 600 }}>
                             <input
-                              type="range"
-                              style={{ width: "100%" }}
-                              min="0"
-                              max="100"
-                              step="1"
-                              value={bibleSettings.lowerThirdBgOpacity ?? 50}
-                              onChange={(e) =>
-                                updateBibleSettings({
-                                  lowerThirdBgOpacity: Number(e.target.value),
-                                })
-                              }
+                              type="checkbox"
+                              checked={defaultSongSettings.songLogoEnabled ?? true}
+                              onChange={(e) => {
+                                updateActiveSongSettings({ songLogoEnabled: e.target.checked });
+                                updateBibleSettings({ bibleLogoEnabled: e.target.checked });
+                              }}
                             />
+                            Show Circle Logo Badge
+                          </label>
+                          <div style={{ display: "flex", alignItems: "center", gap: "6px" }}>
+                            <span style={{ fontSize: "0.75rem", color: "var(--text-muted)" }}>Logo Side:</span>
+                            {(["left", "right"] as const).map((pos) => (
+                              <button
+                                key={pos}
+                                type="button"
+                                className={`seg-btn ${(defaultSongSettings.songLogoPosition || "left") === pos ? "active" : ""}`}
+                                style={{ padding: "3px 10px", fontSize: "0.74rem", textTransform: "capitalize" }}
+                                onClick={() => {
+                                  updateActiveSongSettings({ songLogoPosition: pos });
+                                  updateBibleSettings({ bibleLogoPosition: pos });
+                                }}
+                              >
+                                {pos}
+                              </button>
+                            ))}
                           </div>
-                        </>
-                      )}
+                        </div>
+
+                        <div style={{ display: "flex", alignItems: "center", gap: "8px", flexWrap: "wrap" }}>
+                          <label
+                            className="btn btn-secondary"
+                            style={{ padding: "4px 12px", fontSize: "0.75rem", cursor: "pointer" }}
+                          >
+                            Upload Custom Logo
+                            <input
+                              type="file"
+                              accept="image/*"
+                              style={{ display: "none" }}
+                              onChange={(e) => {
+                                const file = e.target.files?.[0];
+                                if (!file) return;
+                                const reader = new FileReader();
+                                reader.onload = () => {
+                                  if (typeof reader.result === "string") {
+                                    updateActiveSongSettings({ songLogoUrl: reader.result, songLogoEnabled: true });
+                                  }
+                                };
+                                reader.readAsDataURL(file);
+                              }}
+                            />
+                          </label>
+                          <button
+                            type="button"
+                            className="btn btn-secondary"
+                            style={{ padding: "4px 12px", fontSize: "0.75rem" }}
+                            onClick={() =>
+                              updateActiveSongSettings({
+                                songLogoUrl: "/logos/grace-consulate.jpg",
+                                songLogoEnabled: true,
+                              })
+                            }
+                          >
+                            Use Grace Consulate Logo
+                          </button>
+                        </div>
+                      </div>
                     </div>
                   </div>
 
@@ -3099,6 +3835,13 @@ export default function ControlPanel() {
                         }
                       >
                         <option value="Inter">Inter (Sans Serif)</option>
+                        <option value="'Montserrat', sans-serif">Montserrat (Bold Broadcast)</option>
+                        <option value="'Archivo Black', sans-serif">Archivo Black (Ultra Heavy)</option>
+                        <option value="'Anton', sans-serif">Anton (Impact Display)</option>
+                        <option value="'Bebas Neue', sans-serif">Bebas Neue (Tall Stage)</option>
+                        <option value="'Oswald', sans-serif">Oswald (Bold Condensed)</option>
+                        <option value="'Poppins', sans-serif">Poppins (Geometric Bold)</option>
+                        <option value="'Rubik', sans-serif">Rubik (Modern Thick)</option>
                         <option value="Outfit">Outfit (Modern)</option>
                         <option value="'Times New Roman', serif">
                           Times New Roman (Serif)
@@ -3188,6 +3931,7 @@ export default function ControlPanel() {
                           <option value="600">Semi-Bold</option>
                           <option value="700">Bold</option>
                           <option value="800">Extra-Bold</option>
+                          <option value="900">Black (Ultra-Bold)</option>
                         </select>
                       </div>
                     </div>
@@ -3252,6 +3996,7 @@ export default function ControlPanel() {
                           <option value="600">Semi-Bold</option>
                           <option value="700">Bold</option>
                           <option value="800">Extra-Bold</option>
+                          <option value="900">Black (Ultra-Bold)</option>
                         </select>
                       </div>
                     </div>
@@ -3314,6 +4059,7 @@ export default function ControlPanel() {
                           <option value="600">Semi-Bold</option>
                           <option value="700">Bold</option>
                           <option value="800">Extra-Bold</option>
+                          <option value="900">Black (Ultra-Bold)</option>
                         </select>
                       </div>
                     </div>
@@ -8751,18 +9497,36 @@ export default function ControlPanel() {
                       ⚡ Auto-Fit: {(bibleSettings.bibleAutoFitFontSize ?? true) ? "ON" : "OFF"}
                     </button>
                   )}
-                  {activeLayout === "LT" && isBibleContext && (
+                  {activeLayout === "LT" && (
                     <button
                       className="action-btn"
                       style={{
                         padding: "4px 10px",
                         fontSize: "0.78rem",
                         borderRadius: "6px",
+                        borderColor:
+                          defaultSongSettings.songLowerThirdTheme &&
+                          defaultSongSettings.songLowerThirdTheme !== "none"
+                            ? "#f59e0b"
+                            : "rgba(255,255,255,0.12)",
+                        background:
+                          defaultSongSettings.songLowerThirdTheme &&
+                          defaultSongSettings.songLowerThirdTheme !== "none"
+                            ? "rgba(245, 158, 11, 0.16)"
+                            : undefined,
+                        color:
+                          defaultSongSettings.songLowerThirdTheme &&
+                          defaultSongSettings.songLowerThirdTheme !== "none"
+                            ? "#fcd34d"
+                            : undefined,
                       }}
-                      onClick={() => setIsThemesModalOpen(true)}
-                      title="Choose Lower Third Theme"
+                      onClick={() => {
+                        setSettingsModalTab("display");
+                        setIsSettingsOpen(true);
+                      }}
+                      title="Configure Unified Lower-Third Broadcast Theme & Opacity in Settings"
                     >
-                      Themes
+                      LT Theme
                     </button>
                   )}
                 </div>
