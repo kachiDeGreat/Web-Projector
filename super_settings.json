@@ -1,6 +1,6 @@
 {
   "version": "1.0",
-  "updatedAt": "2026-12-05T00:47:53.925Z",
+  "updatedAt": "2026-12-05T07:42:40.932Z",
   "bibleSettings": {
     "layout": "LT",
     "verticalAlign": "bottom",
@@ -49,7 +49,18 @@
     "songBannerOpacity": 100,
     "songBannerBottomOffset": 5.5,
     "songFontFamily": "",
-    "songLtEntryAnimation": "wipe-left"
+    "songLtEntryAnimation": "wipe-left",
+    "introLowerThirdMode": true,
+    "introTopColor": "#FFFFFF",
+    "introTopFontSize": 3.2,
+    "introTopFontWeight": "900",
+    "introTopFontFamily": "",
+    "introTopTransform": "uppercase",
+    "introBottomColor": "#fbbf24",
+    "introBottomFontSize": 1.75,
+    "introBottomFontWeight": "700",
+    "introBottomFontFamily": "",
+    "introBottomTransform": "uppercase"
   },
   "globalSettings": {
     "fontFamily": "'Montserrat', sans-serif",
@@ -119,10 +130,19 @@
     "songBannerBottomOffset": 5.5,
     "songFontFamily": "",
     "songLtEntryAnimation": "wipe-left",
-    "slideLineColors": {},
-    "lineColorsPattern": [],
     "type": "song",
     "title": "pastor names",
-    "text": "PASTOR. LAWRENCE AGBATA\nLead Pastor Grace Consulate Calabar"
+    "text": "PASTOR. LAWRENCE AGBATA\nLead Pastor Grace Consulate Calabar",
+    "introLowerThirdMode": true,
+    "introTopColor": "#FFFFFF",
+    "introTopFontSize": 3.2,
+    "introTopFontWeight": "900",
+    "introTopFontFamily": "",
+    "introTopTransform": "uppercase",
+    "introBottomColor": "#fbbf24",
+    "introBottomFontSize": 1.75,
+    "introBottomFontWeight": "700",
+    "introBottomFontFamily": "",
+    "introBottomTransform": "uppercase"
   }
 }
