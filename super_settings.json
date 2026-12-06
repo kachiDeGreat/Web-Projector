@@ -1,10 +1,10 @@
 {
   "version": "1.0",
-  "updatedAt": "2026-12-05T07:42:40.932Z",
+  "updatedAt": "2026-12-06T03:08:19.301Z",
   "bibleSettings": {
     "layout": "LT",
     "verticalAlign": "bottom",
-    "horizontalAlign": "left",
+    "horizontalAlign": "center",
     "linesMode": 2,
     "bibleFontSize": 3,
     "bibleFontWeight": "900",
@@ -32,7 +32,7 @@
   "defaultSongSettings": {
     "layout": "LT",
     "verticalAlign": "bottom",
-    "horizontalAlign": "left",
+    "horizontalAlign": "center",
     "linesMode": 2,
     "songFontSize": 3.4,
     "songFontWeight": "800",
@@ -47,10 +47,10 @@
     "songLogoUrl": "/logos/grace-consulate.jpg",
     "songBannerWidth": 100,
     "songBannerOpacity": 100,
-    "songBannerBottomOffset": 5.5,
+    "songBannerBottomOffset": 4.5,
     "songFontFamily": "",
     "songLtEntryAnimation": "wipe-left",
-    "introLowerThirdMode": true,
+    "introLowerThirdMode": false,
     "introTopColor": "#FFFFFF",
     "introTopFontSize": 3.2,
     "introTopFontWeight": "900",
@@ -91,7 +91,7 @@
     "textOutlineColor": "#000000",
     "layout": "LT",
     "verticalAlign": "bottom",
-    "horizontalAlign": "left",
+    "horizontalAlign": "center",
     "linesMode": 2,
     "bibleFontSize": 3,
     "bibleFontWeight": "900",
@@ -127,13 +127,10 @@
     "songLogoUrl": "/logos/grace-consulate.jpg",
     "songBannerWidth": 100,
     "songBannerOpacity": 100,
-    "songBannerBottomOffset": 5.5,
+    "songBannerBottomOffset": 4.5,
     "songFontFamily": "",
     "songLtEntryAnimation": "wipe-left",
-    "type": "song",
-    "title": "pastor names",
-    "text": "PASTOR. LAWRENCE AGBATA\nLead Pastor Grace Consulate Calabar",
-    "introLowerThirdMode": true,
+    "introLowerThirdMode": false,
     "introTopColor": "#FFFFFF",
     "introTopFontSize": 3.2,
     "introTopFontWeight": "900",
@@ -143,6 +140,275 @@
     "introBottomFontSize": 1.75,
     "introBottomFontWeight": "700",
     "introBottomFontFamily": "",
-    "introBottomTransform": "uppercase"
+    "introBottomTransform": "uppercase",
+    "slideLineColors": {
+      "0": [
+        "#FFFFFF",
+        "#FFD700"
+      ],
+      "1": [
+        "#FFFFFF",
+        "#FFD700"
+      ],
+      "2": [
+        "#FFFFFF",
+        "#FFD700"
+      ],
+      "3": [
+        "#FFFFFF",
+        "#FFD700"
+      ],
+      "4": [
+        "#FFFFFF",
+        "#FFD700"
+      ],
+      "5": [
+        "#FFFFFF",
+        "#FFD700"
+      ],
+      "6": [
+        "#FFFFFF",
+        "#FFD700"
+      ],
+      "7": [
+        "#FFFFFF",
+        "#FFD700"
+      ],
+      "8": [
+        "#FFFFFF",
+        "#FFD700"
+      ],
+      "9": [
+        "#FFFFFF",
+        "#FFD700"
+      ],
+      "10": [
+        "#FFFFFF",
+        "#FFD700"
+      ],
+      "11": [
+        "#FFFFFF",
+        "#FFD700"
+      ],
+      "12": [
+        "#FFFFFF",
+        "#FFD700"
+      ],
+      "13": [
+        "#FFFFFF",
+        "#FFD700"
+      ],
+      "14": [
+        "#FFFFFF",
+        "#FFD700"
+      ],
+      "15": [
+        "#FFFFFF",
+        "#FFD700"
+      ],
+      "16": [
+        "#FFFFFF",
+        "#FFD700"
+      ],
+      "17": [
+        "#FFFFFF",
+        "#FFD700"
+      ],
+      "18": [
+        "#FFFFFF",
+        "#FFD700"
+      ],
+      "19": [
+        "#FFFFFF",
+        "#FFD700"
+      ],
+      "20": [
+        "#FFFFFF",
+        "#FFD700"
+      ],
+      "21": [
+        "#FFFFFF",
+        "#FFD700"
+      ],
+      "22": [
+        "#FFFFFF",
+        "#FFD700"
+      ],
+      "23": [
+        "#FFFFFF",
+        "#FFD700"
+      ],
+      "24": [
+        "#FFFFFF",
+        "#FFD700"
+      ],
+      "25": [
+        "#FFFFFF",
+        "#FFD700"
+      ],
+      "26": [
+        "#FFFFFF",
+        "#FFD700"
+      ],
+      "27": [
+        "#FFFFFF",
+        "#FFD700"
+      ],
+      "28": [
+        "#FFFFFF",
+        "#FFD700"
+      ],
+      "29": [
+        "#FFFFFF",
+        "#FFD700"
+      ],
+      "30": [
+        "#FFFFFF",
+        "#FFD700"
+      ],
+      "31": [
+        "#FFFFFF",
+        "#FFD700"
+      ],
+      "32": [
+        "#FFFFFF",
+        "#FFD700"
+      ],
+      "33": [
+        "#FFFFFF",
+        "#FFD700"
+      ],
+      "34": [
+        "#FFFFFF",
+        "#FFD700"
+      ],
+      "35": [
+        "#FFFFFF",
+        "#FFD700"
+      ],
+      "36": [
+        "#FFFFFF",
+        "#FFD700"
+      ],
+      "37": [
+        "#FFFFFF",
+        "#FFD700"
+      ],
+      "38": [
+        "#FFFFFF",
+        "#FFD700"
+      ],
+      "39": [
+        "#FFFFFF",
+        "#FFD700"
+      ],
+      "40": [
+        "#FFFFFF",
+        "#FFD700"
+      ],
+      "41": [
+        "#FFFFFF",
+        "#FFD700"
+      ],
+      "42": [
+        "#FFFFFF",
+        "#FFD700"
+      ],
+      "43": [
+        "#FFFFFF",
+        "#FFD700"
+      ],
+      "44": [
+        "#FFFFFF",
+        "#FFD700"
+      ],
+      "45": [
+        "#FFFFFF",
+        "#FFD700"
+      ],
+      "46": [
+        "#FFFFFF",
+        "#FFD700"
+      ],
+      "47": [
+        "#FFFFFF",
+        "#FFD700"
+      ],
+      "48": [
+        "#FFFFFF",
+        "#FFD700"
+      ],
+      "49": [
+        "#FFFFFF",
+        "#FFD700"
+      ],
+      "50": [
+        "#FFFFFF",
+        "#FFD700"
+      ],
+      "51": [
+        "#FFFFFF",
+        "#FFD700"
+      ],
+      "52": [
+        "#FFFFFF",
+        "#FFD700"
+      ],
+      "53": [
+        "#FFFFFF",
+        "#FFD700"
+      ],
+      "54": [
+        "#FFFFFF",
+        "#FFD700"
+      ],
+      "55": [
+        "#FFFFFF",
+        "#FFD700"
+      ],
+      "56": [
+        "#FFFFFF",
+        "#FFD700"
+      ],
+      "57": [
+        "#FFFFFF",
+        "#FFD700"
+      ],
+      "58": [
+        "#FFFFFF",
+        "#FFD700"
+      ],
+      "59": [
+        "#FFFFFF",
+        "#FFD700"
+      ],
+      "60": [
+        "#FFFFFF",
+        "#FFD700"
+      ],
+      "61": [
+        "#FFFFFF",
+        "#FFD700"
+      ],
+      "62": [
+        "#FFFFFF",
+        "#FFD700"
+      ],
+      "63": [
+        "#FFFFFF",
+        "#FFD700"
+      ],
+      "64": [
+        "#FFFFFF",
+        "#FFD700"
+      ]
+    },
+    "lineColorsPattern": [
+      "#FFFFFF",
+      "#FFD700"
+    ],
+    "type": "song",
+    "title": "OFFERING",
+    "text": "Amen amen blessings and glory\nWisdom Thanksgiving and honour"
   }
 }
