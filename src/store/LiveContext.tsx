@@ -99,6 +99,7 @@ export interface GlobalDisplaySettings {
   enableTextOutline: boolean;
   textOutlineWidth: number;
   textOutlineColor: string;
+  christmasMode?: boolean;
 }
 
 export interface LiveState extends GlobalDisplaySettings, BibleSettings, SongSettings {
@@ -184,6 +185,7 @@ export const defaultGlobalSettings: GlobalDisplaySettings = {
   enableTextOutline: true,
   textOutlineWidth: 0.12,
   textOutlineColor: '#000000',
+  christmasMode: true,
 };
 
 export const buildLiveState = (

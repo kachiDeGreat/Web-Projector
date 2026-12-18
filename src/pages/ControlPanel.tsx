@@ -3465,6 +3465,31 @@ export default function ControlPanel() {
                           Applies to both Bible &amp; Song Lyrics Lower Thirds. Only Kinetic Animation overrides it.
                         </p>
                       </div>
+                      <button
+                        type="button"
+                        className="action-btn"
+                        style={{
+                          padding: "5px 12px",
+                          fontSize: "0.78rem",
+                          borderRadius: "8px",
+                          borderColor: (globalSettings.christmasMode ?? true)
+                            ? "#ef4444"
+                            : "rgba(255,255,255,0.15)",
+                          background: (globalSettings.christmasMode ?? true)
+                            ? "linear-gradient(135deg, rgba(220, 38, 38, 0.25), rgba(16, 185, 129, 0.2))"
+                            : "rgba(255,255,255,0.04)",
+                          color: (globalSettings.christmasMode ?? true) ? "#fecaca" : "var(--text-secondary)",
+                          fontWeight: 700,
+                        }}
+                        onClick={() =>
+                          updateGlobalSettings({
+                            christmasMode: !(globalSettings.christmasMode ?? true),
+                          })
+                        }
+                        title="Toggle Christmas Santa Hat, Pine Garland & Snowflakes on Lower-Third Themes"
+                      >
+                        🎄 Christmas: {(globalSettings.christmasMode ?? true) ? "ON" : "OFF"}
+                      </button>
                     </div>
 
                     <div
@@ -9782,6 +9807,33 @@ export default function ControlPanel() {
                       title="Configure Unified Lower-Third Broadcast Theme & Opacity in Settings"
                     >
                       LT Theme
+                    </button>
+                  )}
+                  {activeLayout === "LT" && (
+                    <button
+                      className="action-btn"
+                      style={{
+                        padding: "4px 10px",
+                        fontSize: "0.78rem",
+                        borderRadius: "6px",
+                        borderColor: (globalSettings.christmasMode ?? true)
+                          ? "#ef4444"
+                          : "rgba(255,255,255,0.12)",
+                        background: (globalSettings.christmasMode ?? true)
+                          ? "rgba(220, 38, 38, 0.18)"
+                          : undefined,
+                        color: (globalSettings.christmasMode ?? true)
+                          ? "#fca5a5"
+                          : undefined,
+                      }}
+                      onClick={() =>
+                        updateGlobalSettings({
+                          christmasMode: !(globalSettings.christmasMode ?? true),
+                        })
+                      }
+                      title="Toggle Christmas Decorations & Santa Hat on Lower Third"
+                    >
+                      🎄 {(globalSettings.christmasMode ?? true) ? "Xmas ON" : "Xmas OFF"}
                     </button>
                   )}
                   {!isBibleContext && (

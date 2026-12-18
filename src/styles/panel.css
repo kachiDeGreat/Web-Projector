@@ -1565,3 +1565,313 @@
 .bible-palette-obsidian-glass .banner-edge-g-mark {
   background: linear-gradient(135deg, #f4f4f5 0%, #a1a1aa 70%, #52525b 100%);
 }
+
+/* =========================================================
+   CHRISTMAS LOWER-THIRD — "WINTER BROADCAST" PACKAGE
+   Snow-capped bar · draped fairy lights · holly & baubles ·
+   falling snow · candy-cane trim · light sweep · Santa hat
+   (transform/opacity-only animations → OBS/vMix friendly)
+   ========================================================= */
+
+/* Let decorations escape above the bar (bg layers clip themselves) */
+.projected-box.christmas-lt,
+.song-banner-box.christmas-lt {
+  overflow: visible !important;
+}
+
+/* Warm festive bokeh glow inside the bar */
+.xmas-bokeh {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  background:
+    radial-gradient(ellipse 18% 70% at 8% 50%, rgba(220, 38, 38, 0.22) 0%, transparent 70%),
+    radial-gradient(ellipse 14% 60% at 34% 90%, rgba(251, 191, 36, 0.14) 0%, transparent 70%),
+    radial-gradient(ellipse 16% 70% at 62% 10%, rgba(16, 185, 129, 0.12) 0%, transparent 70%),
+    radial-gradient(ellipse 20% 80% at 86% 60%, rgba(251, 191, 36, 0.16) 0%, transparent 70%);
+}
+
+/* ---------- Warm Golden Celebration Sparkles (No Snow) ---------- */
+.xmas-sparkles {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 0;
+}
+.xmas-sparkle-dot {
+  position: absolute;
+  bottom: -1cqi;
+  border-radius: 50%;
+  background: radial-gradient(circle, #fef3c7 0%, rgba(251, 191, 36, 0.85) 45%, rgba(251, 191, 36, 0) 72%);
+  will-change: transform, opacity;
+  animation-name: xmas-rise-shimmer;
+  animation-timing-function: ease-in-out;
+  animation-iteration-count: infinite;
+}
+@keyframes xmas-rise-shimmer {
+  0% {
+    transform: translate3d(0, 0, 0) scale(0.75);
+    opacity: 0;
+  }
+  20% {
+    opacity: 0.9;
+  }
+  80% {
+    opacity: 0.7;
+  }
+  100% {
+    transform: translate3d(0.6cqi, -12.5cqi, 0) scale(1.15);
+    opacity: 0;
+  }
+}
+
+/* ---------- Golden light sweep ---------- */
+.xmas-sweep {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 1;
+}
+.xmas-sweep::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 18%;
+  background: linear-gradient(
+    100deg,
+    transparent 0%,
+    rgba(255, 236, 179, 0.0) 20%,
+    rgba(255, 236, 179, 0.16) 50%,
+    rgba(255, 236, 179, 0.0) 80%,
+    transparent 100%
+  );
+  transform: translateX(-120%) skewX(-18deg);
+  animation: xmas-sweep 8s ease-in-out infinite;
+}
+@keyframes xmas-sweep {
+  0% {
+    transform: translateX(-120%) skewX(-18deg);
+  }
+  45% {
+    transform: translateX(620%) skewX(-18deg);
+  }
+  100% {
+    transform: translateX(620%) skewX(-18deg);
+  }
+}
+
+/* ---------- Festive Gold & Evergreen Garland Trim Along Top Edge ---------- */
+.xmas-tinsel-top {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: -0.35cqi;
+  height: 0.9cqi;
+  pointer-events: none;
+  z-index: 3;
+  background: linear-gradient(
+    90deg,
+    #14532d 0%,
+    #166534 15%,
+    #b45309 32%,
+    #f59e0b 50%,
+    #b45309 68%,
+    #166534 85%,
+    #14532d 100%
+  );
+  border-bottom: 1.5px solid rgba(253, 224, 71, 0.75);
+  box-shadow: 0 0.2cqi 0.7cqi rgba(245, 158, 11, 0.35);
+}
+.xmas-tinsel-top::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(
+    65deg,
+    rgba(255, 255, 255, 0.22) 0 0.18cqi,
+    transparent 0.18cqi 0.55cqi
+  );
+}
+
+/* ---------- Candy-cane ribbon along the bottom edge ---------- */
+.xmas-candy-trim {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 0.42cqi;
+  pointer-events: none;
+  z-index: 3;
+  background: repeating-linear-gradient(
+    -45deg,
+    #dc2626 0 0.55cqi,
+    #fef2f2 0.55cqi 1.1cqi
+  );
+  box-shadow: 0 -0.1cqi 0.4cqi rgba(220, 38, 38, 0.45);
+}
+.xmas-candy-trim::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.35), rgba(0, 0, 0, 0.25));
+}
+
+/* ---------- Draped fairy-light string ---------- */
+.xmas-lights {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: -0.35cqi;
+  height: 2.2cqi;
+  pointer-events: none;
+  z-index: 4;
+}
+.xmas-lights-wire {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+.xmas-bulb {
+  position: absolute;
+  width: 0.62cqi;
+  height: 0.95cqi;
+  margin-left: -0.31cqi;
+  transform-origin: 50% 0%;
+}
+.xmas-bulb-socket {
+  position: absolute;
+  left: 50%;
+  top: 0;
+  width: 0.36cqi;
+  height: 0.28cqi;
+  margin-left: -0.18cqi;
+  border-radius: 0.06cqi;
+  background: linear-gradient(180deg, #334155, #0f172a);
+}
+.xmas-bulb-glass {
+  position: absolute;
+  left: 0;
+  top: 0.22cqi;
+  width: 100%;
+  height: 0.73cqi;
+  border-radius: 50% 50% 50% 50% / 40% 40% 60% 60%;
+  box-shadow: inset -0.08cqi -0.1cqi 0.15cqi rgba(0, 0, 0, 0.35);
+}
+.xmas-bulb-glass::after {
+  content: "";
+  position: absolute;
+  left: 22%;
+  top: 14%;
+  width: 28%;
+  height: 32%;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.75);
+}
+.xmas-bulb-glow {
+  position: absolute;
+  left: 50%;
+  top: 0.6cqi;
+  width: 2.4cqi;
+  height: 2.4cqi;
+  margin-left: -1.2cqi;
+  margin-top: -1.2cqi;
+  border-radius: 50%;
+  will-change: opacity;
+  animation: xmas-glow 1.8s ease-in-out infinite alternate;
+}
+@keyframes xmas-glow {
+  0% {
+    opacity: 0.25;
+  }
+  100% {
+    opacity: 0.95;
+  }
+}
+
+/* ---------- Holly sprig + swinging baubles (top-left) ---------- */
+.xmas-holly {
+  position: absolute;
+  left: -1.2cqi;
+  top: -2.1cqi;
+  width: 6.2cqi;
+  height: 3.8cqi;
+  pointer-events: none;
+  z-index: 5;
+  filter: drop-shadow(0 0.25cqi 0.35cqi rgba(0, 0, 0, 0.6));
+}
+.xmas-bauble {
+  position: absolute;
+  top: 0.2cqi;
+  pointer-events: none;
+  z-index: 4;
+  transform-origin: 50% 0%;
+  will-change: transform;
+  animation: xmas-swing 3.4s ease-in-out infinite alternate;
+  filter: drop-shadow(0 0.25cqi 0.3cqi rgba(0, 0, 0, 0.55));
+}
+@keyframes xmas-swing {
+  0% {
+    transform: rotate(-7deg);
+  }
+  100% {
+    transform: rotate(7deg);
+  }
+}
+
+/* ---------- Santa hats ---------- */
+.christmas-santa-hat-g {
+  position: absolute;
+  right: 0.6cqi;
+  top: -1.35cqi;
+  width: 7.8cqi;
+  height: 5.8cqi;
+  transform: rotate(-7deg);
+  pointer-events: none;
+  z-index: 6;
+  filter: drop-shadow(0 0.35cqi 0.55cqi rgba(0, 0, 0, 0.78));
+}
+
+.christmas-logo-wrap {
+  position: relative;
+  display: inline-flex;
+  flex-shrink: 0;
+}
+
+.christmas-santa-hat-logo {
+  position: absolute;
+  top: -2.1cqi;
+  left: -0.8cqi;
+  width: 5.2cqi;
+  height: 3.9cqi;
+  transform: rotate(-14deg);
+  pointer-events: none;
+  z-index: 6;
+  filter: drop-shadow(0 0.25cqi 0.5cqi rgba(0, 0, 0, 0.75));
+}
+
+/* Gold twinkle stars near the G mark */
+.xmas-star {
+  position: absolute;
+  pointer-events: none;
+  z-index: 5;
+  will-change: transform, opacity;
+  animation: xmas-star 2.4s ease-in-out infinite alternate;
+  filter: drop-shadow(0 0 0.35cqi rgba(253, 230, 138, 0.9));
+}
+@keyframes xmas-star {
+  0% {
+    opacity: 0.35;
+    transform: scale(0.7) rotate(0deg);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1.1) rotate(20deg);
+  }
+}
